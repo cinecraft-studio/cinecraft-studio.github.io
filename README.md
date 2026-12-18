@@ -1,19 +1,36 @@
-# Northcut Studio starter site
+# Cinecraft Studio website
 
-A one-page site for a video editing studio. Plain HTML, CSS and a little JavaScript. No build step, no libraries, no image files, so it works on GitHub Pages as it is.
+A one-page site for Cinecraft Studio. Plain HTML, CSS and a little JavaScript. No build step and no libraries, so it works on GitHub Pages as it is.
 
-All names, wording and pictures are samples. Replace them before you publish.
+Live at https://cinecraft-studio.github.io
 
-## Change these first
+## Brand
+
+Colours come from the brand sheet and live at the top of `css/site.css`:
+
+| Name | Hex | Used for |
+|---|---|---|
+| Jet Black | `#0F1115` | Page background |
+| Deep Midnight Navy | `#0B1B3D` | Panels, timeline clips, the soft light behind the photo |
+| Electric Blue | `#0066FF` | Buttons, the second clip |
+| Cyan Accent | `#00D2FF` | Second line of big headings, icons, focus rings |
+| Pure White | `#FFFFFF` | Headings and button text |
+
+Logo files, cut from the brand sheet:
+
+- `assets/brand/logo-lockup.png`: the logo with the wordmark, on a transparent background (for dark backgrounds).
+- `assets/brand/icon.png`: the app icon. `favicon-64.png` is a small copy for the browser tab.
+
+The photo is `images/founder.jpg` with a smaller `founder.webp` copy. Replace both to change it.
+
+## Still to change
 
 | What | Where |
 |---|---|
-| Studio name | `index.html`: search for `Northcut Studio` (menu, title, footer, and `data-studio` on the form) |
-| Email address | `index.html`: the contact link with `data-email`. The quote form reads the address from there, so change it once. It is `hello@example.com` for now. |
-| Sample frames | `index.html`: each `<svg class="frame">` is a drawn picture. Swap it for `<img class="frame" src="images/shot.jpg" alt="Describe the frame">`. |
-| Showreel | In the "Selected work" section, replace the `<svg>` with `<video class="frame" controls preload="none" poster="images/poster.jpg" src="videos/reel.mp4"></video>`. For YouTube or Vimeo, use their embed `<iframe>` code. |
-| Colours | `css/site.css`, the `:root` block at the top. `--mark` is the orange accent. |
-| Wording | Everything is in `index.html`. Scope lists are plain `<li>` items. |
+| Email address | `index.html`: the contact link with `data-email`. The quote form reads the address from there. It is `hello@example.com` for now. |
+| Sample frames | Each `<svg class="frame">` is a drawn picture. Swap it for `<img class="frame" src="images/shot.jpg" alt="Describe the frame">`. |
+| Showreel | In "Selected work", replace the `<svg>` with `<video class="frame" controls preload="none" poster="images/poster.jpg" src="videos/reel.mp4"></video>`, or a YouTube or Vimeo embed. |
+| Wording | Everything is in `index.html`. |
 
 Add a price list only if you have real prices. The page has none on purpose.
 
@@ -25,25 +42,22 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Put it on GitHub Pages
+## Updating the live site
 
-1. On github.com click **New repository**. Name it `yourusername.github.io` and make it **Public**.
-2. Upload everything in this folder, including the hidden `.nojekyll` file, or push it with git.
-3. Open **Settings, Pages**. Under **Build and deployment** choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**.
-4. After a minute or two the site is at `https://yourusername.github.io`.
-
-All links in the site are relative, so it also works from a project address such as `yourusername.github.io/my-site`.
+Upload changed files on github.com in the `cinecraft-studio.github.io` repository (**Add file, Upload files**, in the matching folder). Pages republishes within a minute or two.
 
 ## Files
 
 ```
-index.html        the page
-css/site.css      colours, type, components
-css/opening.css   the opening section layout
-css/body.css      layout of the sections below it
-css/button.css    the orange button
-js/main.js        before/after slider, quote form, timeline motion
-assets/           embedded fonts (Figtree, Anybody) and the menu script
+index.html             the page
+css/site.css           colours, type, components
+css/opening.css        the opening section
+css/body.css           layout of the sections below it
+css/button.css         the blue button
+js/main.js             before/after slider, quote form, timeline motion
+assets/brand/          logo, app icon, favicon
+images/                the photo
+assets/                embedded fonts (Figtree, Anybody) and the menu script
 ```
 
 ## Credits
