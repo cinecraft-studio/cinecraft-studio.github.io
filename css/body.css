@@ -1,0 +1,105 @@
+/* Page flow after the opening. Adapted from the generated "steps" layout. */
+.ts-flow {
+  --side: clamp(1.25rem, 4vw, 6rem);
+  --gap: clamp(1rem, 1.8vw, 2.25rem);
+}
+.ts-flow > * {
+  box-sizing: border-box;
+  display: grid;
+  padding-inline: var(--side);
+  gap: var(--gap);
+  align-items: center;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  overflow-wrap: anywhere;
+}
+.ts-flow > * > * { min-inline-size: 0; margin: 0; }
+:where(.ts-flow :is(img, svg, video, canvas)) { display: block; max-inline-size: 100%; block-size: auto; object-fit: contain; }
+.ts-flow > * > .context { max-inline-size: 45ch; line-height: 1.45; font-size: 1.1875rem; }
+.ts-flow > * > .heading {
+  font-size: clamp(1.75rem, 3.6vw, 4.5rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.ts-flow > * > .heading { grid-area: heading; }
+.ts-flow > * > .context { grid-area: context; }
+.ts-flow > * > .work { grid-area: work; }
+.ts-flow > * > .fields { grid-area: fields; }
+.ts-flow > * > .records { grid-area: records; }
+.ts-flow > * > .action { grid-area: action; }
+
+/* 2. Before and after: the picture leads, text sits beside it. */
+.ts-flow > .piece-2 {
+  margin-block-start: clamp(3rem, 7vw, 8rem);
+  grid-template-areas: "work work work work heading heading" "work work work work context context";
+  align-items: start;
+}
+.ts-flow > .piece-2 > .heading { align-self: end; }
+
+/* 3. Selected work: one wide frame, and the name runs over its edge. */
+.ts-flow > .piece-3 {
+  margin-block-start: clamp(5rem, 11vw, 13rem);
+  grid-template-areas: ". work work work work work" "heading heading heading heading . .";
+  row-gap: 0;
+}
+.ts-flow > .piece-3 > .heading {
+  position: relative;
+  z-index: 1;
+  margin-block-start: calc(-1 * clamp(1.5rem, 5.5vw, 6.5rem));
+  font-size: clamp(3.25rem, 11vw, 12rem);
+  line-height: .92;
+}
+.ts-flow > .piece-3 > .work { margin-inline-end: calc(-1 * var(--side)); }
+.ts-flow > .piece-3 .frame { border-radius: 6px 0 0 6px; }
+
+/* 4. Formats: a short answer beside three real shapes. */
+.ts-flow > .piece-4 {
+  margin-block-start: clamp(4rem, 9vw, 11rem);
+  grid-template-areas: "heading heading work work work work" "context context work work work work";
+  align-items: start;
+}
+.ts-flow > .piece-4 > .heading { font-size: clamp(1.75rem, 3vw, 3.5rem); align-self: end; }
+
+/* 5. Scope */
+.ts-flow > .piece-5 {
+  margin-block-start: clamp(4rem, 9vw, 11rem);
+  grid-template-areas: "heading heading . records records records";
+  align-items: start;
+}
+
+/* 6. Process */
+.ts-flow > .piece-6 {
+  margin-block-start: clamp(4rem, 9vw, 11rem);
+  grid-template-areas: "heading heading heading . . ." "work work work work work work" "context context context . . .";
+  row-gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+/* 7. Brief: fields, then the email preview, with the action below the preview. */
+.ts-flow > .piece-7 {
+  margin-block-start: clamp(4rem, 9vw, 11rem);
+  grid-template-areas: "heading heading heading . . ." "fields fields fields work work work" "fields fields fields action action action";
+  align-items: start;
+  row-gap: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+.ts-flow > .piece-7 > .action { align-self: start; }
+
+/* 8. Contact: the closing line is the largest type on the page after the work title. */
+.ts-flow > .piece-8 {
+  margin-block-start: clamp(5rem, 11vw, 13rem);
+  grid-template-areas: "heading heading heading heading heading heading" "records records records . action action";
+  align-items: start;
+  row-gap: clamp(1.5rem, 3vw, 3rem);
+}
+.ts-flow > .piece-8 > .heading { font-size: clamp(2.5rem, 8.5vw, 9rem); line-height: .96; }
+
+@media (max-width: 760px) {
+  .ts-flow > .piece-2 { grid-template-columns: 1fr; grid-template-areas: "heading" "work" "context"; }
+  .ts-flow > .piece-3 { grid-template-columns: 1fr; grid-template-areas: "work" "heading"; }
+  .ts-flow > .piece-3 > .work { margin-inline-end: calc(-1 * var(--side)); }
+  .ts-flow > .piece-3 > .heading { margin-block-start: calc(-1 * clamp(1rem, 6vw, 2rem)); font-size: clamp(2.75rem, 17vw, 6rem); }
+  .ts-flow > .piece-4 { grid-template-columns: 1fr; grid-template-areas: "heading" "context" "work"; }
+  .ts-flow > .piece-5 { grid-template-columns: 1fr; grid-template-areas: "heading" "records"; }
+  .ts-flow > .piece-6 { grid-template-columns: 1fr; grid-template-areas: "heading" "work" "context"; }
+  .ts-flow > .piece-7 { grid-template-columns: 1fr; grid-template-areas: "heading" "fields" "work" "action"; }
+  .ts-flow > .piece-8 { grid-template-columns: 1fr; grid-template-areas: "heading" "records" "action"; }
+  .ts-flow > .piece-8 > .heading { font-size: clamp(2.5rem, 15vw, 5rem); }
+}
