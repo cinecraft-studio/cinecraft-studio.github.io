@@ -1,105 +1,92 @@
-/* Page flow after the opening. Adapted from the generated "steps" layout. */
-.ts-flow {
-  --side: clamp(1.25rem, 4vw, 6rem);
-  --gap: clamp(1rem, 1.8vw, 2.25rem);
-}
-.ts-flow > * {
-  box-sizing: border-box;
-  display: grid;
+/* Sections after the opening. */
+.section {
+  max-inline-size: 1920px;
+  margin-inline: auto;
+  margin-block-start: clamp(5rem, 10vw, 10rem);
   padding-inline: var(--side);
-  gap: var(--gap);
+}
+
+/* 2. Before and after: picture leads, words beside it. */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4.5vw, 5rem);
   align-items: center;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  overflow-wrap: anywhere;
+  margin-block-start: clamp(2rem, 5vw, 5rem);
 }
-.ts-flow > * > * { min-inline-size: 0; margin: 0; }
-:where(.ts-flow :is(img, svg, video, canvas)) { display: block; max-inline-size: 100%; block-size: auto; object-fit: contain; }
-.ts-flow > * > .context { max-inline-size: 45ch; line-height: 1.45; font-size: 1.1875rem; }
-.ts-flow > * > .heading {
-  font-size: clamp(1.75rem, 3.6vw, 4.5rem);
-  line-height: 1.05;
-  text-wrap: balance;
-}
-.ts-flow > * > .heading { grid-area: heading; }
-.ts-flow > * > .context { grid-area: context; }
-.ts-flow > * > .work { grid-area: work; }
-.ts-flow > * > .fields { grid-area: fields; }
-.ts-flow > * > .records { grid-area: records; }
-.ts-flow > * > .action { grid-area: action; }
 
-/* 2. Before and after: the picture leads, text sits beside it. */
-.ts-flow > .piece-2 {
-  margin-block-start: clamp(3rem, 7vw, 8rem);
-  grid-template-areas: "work work work work heading heading" "work work work work context context";
-  align-items: start;
-}
-.ts-flow > .piece-2 > .heading { align-self: end; }
-
-/* 3. Selected work: one wide frame, and the name runs over its edge. */
-.ts-flow > .piece-3 {
-  margin-block-start: clamp(5rem, 11vw, 13rem);
-  grid-template-areas: ". work work work work work" "heading heading heading heading . .";
-  row-gap: 0;
-}
-.ts-flow > .piece-3 > .heading {
+/* 3. Selected work: one wide frame running off the right edge, the title over its corner. */
+.showcase { margin-block-start: clamp(6rem, 12vw, 13rem); }
+.showcase__frame { margin-inline: clamp(0px, 14vw, 18rem) calc(-1 * var(--side)); }
+.showcase__frame .frame { border-radius: 20px 0 0 20px; }
+.showcase__frame figcaption { text-align: end; padding-inline-end: var(--side); }
+.showcase__title {
   position: relative;
   z-index: 1;
-  margin-block-start: calc(-1 * clamp(1.5rem, 5.5vw, 6.5rem));
-  font-size: clamp(3.25rem, 11vw, 12rem);
-  line-height: .92;
+  margin-block-start: calc(-1 * clamp(2rem, 7vw, 8rem));
+  font-size: clamp(3.25rem, 10.5vw, 11rem);
+  line-height: .9;
 }
-.ts-flow > .piece-3 > .work { margin-inline-end: calc(-1 * var(--side)); }
-.ts-flow > .piece-3 .frame { border-radius: 6px 0 0 6px; }
 
-/* 4. Formats: a short answer beside three real shapes. */
-.ts-flow > .piece-4 {
-  margin-block-start: clamp(4rem, 9vw, 11rem);
-  grid-template-areas: "heading heading work work work work" "context context work work work work";
+/* 4. Formats */
+.formats-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr);
+  gap: clamp(1.75rem, 4.5vw, 5rem);
+  align-items: end;
+}
+
+/* 5. Scope panel */
+.scope {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(1.75rem, 4vw, 4.5rem);
   align-items: start;
 }
-.ts-flow > .piece-4 > .heading { font-size: clamp(1.75rem, 3vw, 3.5rem); align-self: end; }
-
-/* 5. Scope */
-.ts-flow > .piece-5 {
-  margin-block-start: clamp(4rem, 9vw, 11rem);
-  grid-template-areas: "heading heading . records records records";
-  align-items: start;
-}
+.scope__lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3.5vw, 4rem); }
 
 /* 6. Process */
-.ts-flow > .piece-6 {
-  margin-block-start: clamp(4rem, 9vw, 11rem);
-  grid-template-areas: "heading heading heading . . ." "work work work work work work" "context context context . . .";
-  row-gap: clamp(1.5rem, 3vw, 3rem);
-}
+.process { display: grid; gap: clamp(1.75rem, 3vw, 3rem); }
 
-/* 7. Brief: fields, then the email preview, with the action below the preview. */
-.ts-flow > .piece-7 {
-  margin-block-start: clamp(4rem, 9vw, 11rem);
-  grid-template-areas: "heading heading heading . . ." "fields fields fields work work work" "fields fields fields action action action";
+/* 7. Brief panel: fields left; the email preview right, with the action under it. */
+.brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "title title"
+    "fields preview";
+  gap: clamp(1.75rem, 3.5vw, 3.5rem);
   align-items: start;
-  row-gap: clamp(1.25rem, 2.5vw, 2.5rem);
 }
-.ts-flow > .piece-7 > .action { align-self: start; }
+.brief > .section-title { grid-area: title; }
+.brief > .fields { grid-area: fields; }
+.brief__preview { grid-area: preview; }
+.brief__action { margin-block-start: 1.5rem; }
 
-/* 8. Contact: the closing line is the largest type on the page after the work title. */
-.ts-flow > .piece-8 {
-  margin-block-start: clamp(5rem, 11vw, 13rem);
-  grid-template-areas: "heading heading heading heading heading heading" "records records records . action action";
-  align-items: start;
-  row-gap: clamp(1.5rem, 3vw, 3rem);
+/* 8. Contact: the closing line is the biggest type after the work title. */
+.contact { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+.contact__title { font-size: clamp(2.75rem, 8vw, 8.5rem); line-height: .95; }
+.contact__title > span { display: block; color: var(--cyan); }
+.contact__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
 }
-.ts-flow > .piece-8 > .heading { font-size: clamp(2.5rem, 8.5vw, 9rem); line-height: .96; }
+.contact__facts { display: grid; grid-template-columns: auto minmax(0, 36ch); gap: clamp(1.5rem, 4vw, 4rem); }
+.contact__facts dt { margin-block-end: .3rem; font-size: 1rem; font-weight: 650; color: var(--cyan); }
+.contact__facts dd { font-size: 1.1875rem; line-height: 1.5; }
+.contact__facts a { color: var(--white); font-weight: 600; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; }
 
-@media (max-width: 760px) {
-  .ts-flow > .piece-2 { grid-template-columns: 1fr; grid-template-areas: "heading" "work" "context"; }
-  .ts-flow > .piece-3 { grid-template-columns: 1fr; grid-template-areas: "work" "heading"; }
-  .ts-flow > .piece-3 > .work { margin-inline-end: calc(-1 * var(--side)); }
-  .ts-flow > .piece-3 > .heading { margin-block-start: calc(-1 * clamp(1rem, 6vw, 2rem)); font-size: clamp(2.75rem, 17vw, 6rem); }
-  .ts-flow > .piece-4 { grid-template-columns: 1fr; grid-template-areas: "heading" "context" "work"; }
-  .ts-flow > .piece-5 { grid-template-columns: 1fr; grid-template-areas: "heading" "records"; }
-  .ts-flow > .piece-6 { grid-template-columns: 1fr; grid-template-areas: "heading" "work" "context"; }
-  .ts-flow > .piece-7 { grid-template-columns: 1fr; grid-template-areas: "heading" "fields" "work" "action"; }
-  .ts-flow > .piece-8 { grid-template-columns: 1fr; grid-template-areas: "heading" "records" "action"; }
-  .ts-flow > .piece-8 > .heading { font-size: clamp(2.5rem, 15vw, 5rem); }
+@media (max-width: 860px) {
+  .grade, .formats-wrap, .scope, .brief { grid-template-columns: minmax(0, 1fr); }
+  .grade .section-head { order: -1; }
+  .brief { grid-template-areas: "title" "fields" "preview"; }
+  .scope__lists { grid-template-columns: minmax(0, 1fr); }
+  .showcase__frame { margin-inline: 0 calc(-1 * var(--side)); display: flex; flex-direction: column-reverse; }
+  .showcase__frame figcaption { margin-block: 0 .7rem; }
+  .showcase__title { margin-block-start: calc(-1 * clamp(1rem, 6vw, 2rem)); font-size: clamp(1.6rem, 15vw, 6rem); }
+  .contact__facts { grid-template-columns: minmax(0, 1fr); }
+  .contact__title { font-size: clamp(1.6rem, 11vw, 5rem); }
 }

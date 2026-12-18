@@ -1,145 +1,110 @@
-/* Indent the second line to meet the sample. */
-.ts-steps {
-  box-sizing: border-box;
+/* Opening: logo and menu, the offer on the left, the editor framed like a clip on the right. */
+.hero {
   display: grid;
-  isolation: isolate;
-  --space: clamp(min(1.25rem, 6vw), 3.8vw, 6rem);
-  min-block-size: min(96svh, 78vw);
-  padding: var(--space);
-  gap: clamp(.85rem, 1.65vw, 2rem);
-  align-items: center;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+  grid-template-rows: auto 1fr;
   grid-template-areas:
-    "menu menu ."
-    "title title work"
-    ". context action";
+    "menu menu"
+    "copy reel";
+  column-gap: clamp(2rem, 6vw, 7rem);
+  row-gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
+  min-block-size: min(100svh, 1040px);
+  max-inline-size: 1920px;
+  margin-inline: auto;
+  padding: clamp(1rem, 2.2vw, 1.75rem) var(--side) clamp(3.5rem, 7vw, 7rem);
 }
-.ts-steps > * {
-  margin: 0;
-  min-inline-size: 0;
-}
-:where(.ts-steps :is(img, video, svg, canvas)) {
-  display: block;
-  max-inline-size: 100%;
-  block-size: auto;
-  object-fit: contain;
-}
-.ts-steps > .menu {
+.hero > .menu {
   grid-area: menu;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .55rem 1.35rem;
-  font-size: clamp(1rem, .8rem + .36vw, 1.325rem);
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-  justify-content: space-between;
+  gap: .5rem clamp(1.25rem, 2.6vw, 2.75rem);
+  font-size: 1.0625rem;
+  font-weight: 550;
 }
-.ts-steps > .title {
-  grid-area: title;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-  font-size: clamp(1.9rem, 9.6vw, 13rem);
-  font-weight: 635;
-  letter-spacing: -0.024em;
-  line-height: 0.99;
-  align-self: end;
+.hero > .menu > .brand { margin-inline-end: auto; display: inline-flex; }
+.hero > .menu > .brand img { display: block; inline-size: auto; block-size: clamp(40px, 3.7vw, 56px); }
+.hero > .menu > a:not(.brand) { color: var(--text); }
+.hero > .menu > .menu-cta {
+  padding: .55em 1.15em;
+  border: 1px solid rgba(255, 255, 255, .32);
+  border-radius: 999px;
+  text-decoration: none;
 }
-.ts-steps > .work {
-  grid-area: work;
+.hero > .menu > .menu-cta:hover { border-color: var(--cyan); }
+
+.hero__copy {
+  grid-area: copy;
+  display: grid;
+  gap: clamp(1.25rem, 2.2vw, 2rem);
 }
-.ts-steps > .context {
-  grid-area: context;
-  font-size: clamp(1.125rem, 1.56vw, 2rem);
-  max-inline-size: 41ch;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-  align-self: start;
+.hero__title { font-size: clamp(2.5rem, 4.7vw, 5.75rem); line-height: 1; }
+.hero__title > span { display: block; color: var(--cyan); }
+.hero__lead {
+  max-inline-size: 40ch;
+  font-size: clamp(1.125rem, 1.35vw, 1.375rem);
+  line-height: 1.55;
+  color: #C3CDE0;
 }
-.ts-steps > .action {
-  grid-area: action;
-  justify-self: start;
-  min-inline-size: min-content;
-  overflow-wrap: break-word;
-  justify-self: end;
-  text-align: end;
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+.hero__actions .ts-button { font-size: 1.0625rem; }
+
+.hero__reel { grid-area: reel; justify-self: end; inline-size: min(100%, 520px); }
+.reel {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--navy);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .8);
 }
-.ts-steps > .title > span {
+.reel img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.reel__tc {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: 14px;
+  padding: .3em .75em;
+  border-radius: 999px;
+  background: rgba(15, 17, 21, .62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--white);
+  font-size: .875rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  z-index: 2;
+}
+/* Editing timeline laid over the bottom of the photo, on a dark fade. */
+.reel::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+  block-size: 34%;
+  background: linear-gradient(180deg, rgba(15, 17, 21, 0), rgba(15, 17, 21, .9));
+  pointer-events: none;
+}
+.reel__timeline {
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-end: 16px;
+  z-index: 2;
   display: block;
-  padding-inline-start: 31%;
-}
-.ts-steps > .work :is(img,svg) {
-  inline-size: auto;
+  inline-size: calc(100% - 32px);
   block-size: auto;
-  max-block-size: 37svh;
-  margin-inline: auto 0;
+  overflow: visible;
 }
-@media not all and (max-width: 760px) {
-  .ts-steps > :is(.menu,.context) { min-inline-size: auto; overflow-wrap: break-word; }
-}
-@media (max-width: 760px) {
-  .ts-steps {
-    grid-template-columns: 1fr 3fr;
-    grid-template-rows: auto auto auto auto auto;
-    grid-template-areas:
-      "menu menu"
-      "title title"
-      "context context"
-      ". work"
-      "action action";
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "menu" "copy" "reel";
     min-block-size: auto;
+    row-gap: 2.25rem;
   }
-  .ts-steps > .title {
-    font-size: clamp(1.65rem, 11.6vw, 16rem);
-  }
-  .ts-steps > .work {
-    justify-self: stretch;
-  }
-  .ts-steps > .action {
-    box-sizing: border-box;
-    min-inline-size: auto;
-    max-inline-size: 100%;
-    text-align: start;
-    justify-self: start;
-  }
-  .ts-steps > .title > span {
-    padding-inline-start: 13%;
-  }
-  .ts-steps > .work :is(img,svg) {
-    inline-size: auto;
-    block-size: auto;
-    max-block-size: 43svh;
-    margin-inline: auto 0;
-  }
-}
-.ts-steps {
-  font-family: "Figtree", system-ui, sans-serif;
-}
-.ts-steps > .title {
-  font-family: "Anybody", system-ui, sans-serif;
-  font-weight: 720;
-  letter-spacing: normal;
-  line-height: 1.04;
-  font-stretch: 79%;
-  word-spacing: .025em;
-}
-.ts-steps > .menu {
-  font-weight: 480;
-  letter-spacing: normal;
-}
-.ts-steps > .menu > :is([rel~=home],[data-ts-home]) {
-  font-size: clamp(1.375rem, 1rem + 1vw, 2.5rem);
-  font-family: "Anybody", system-ui, sans-serif;
-  font-weight: 720;
-  letter-spacing: normal;
-  line-height: 1.04;
-  font-stretch: 79%;
-  word-spacing: .025em;
-}
-.ts-steps :where(button, input, select, textarea) {
-  font: inherit;
-}
-.ts-steps [hidden]:not([hidden="until-found"]) {
-  display: none;
+  .hero__title { font-size: clamp(1.6rem, 7.6vw, 4.25rem); }
+  .hero__reel { justify-self: start; inline-size: min(100%, 460px); }
 }
