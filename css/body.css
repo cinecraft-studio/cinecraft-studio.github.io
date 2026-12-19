@@ -28,11 +28,12 @@
   line-height: .9;
 }
 
-/* 4. Formats */
-.formats-wrap {
+/* 4. Platforms: heading and lead side by side, the four screens under them. */
+.platforms { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+.platforms__head {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr);
-  gap: clamp(1.75rem, 4.5vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem clamp(1.75rem, 4.5vw, 5rem);
   align-items: end;
 }
 
@@ -80,7 +81,7 @@
 .contact__facts a { color: var(--white); font-weight: 600; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; }
 
 @media (max-width: 860px) {
-  .grade, .formats-wrap, .scope, .brief { grid-template-columns: minmax(0, 1fr); }
+  .grade, .platforms__head, .scope, .brief { grid-template-columns: minmax(0, 1fr); }
   .grade .section-head { order: -1; }
   .brief { grid-template-areas: "title" "fields" "preview"; }
   .scope__lists { grid-template-columns: minmax(0, 1fr); }
@@ -89,4 +90,75 @@
   .showcase__title { margin-block-start: calc(-1 * clamp(1rem, 6vw, 2rem)); font-size: clamp(1.6rem, 15vw, 6rem); }
   .contact__facts { grid-template-columns: minmax(0, 1fr); }
   .contact__title { font-size: clamp(1.6rem, 11vw, 5rem); }
+}
+
+/* Light editing textures behind the sections, each tied to what the section is about:
+   grading wheels, a film strip, framing guides, timeline tracks, an audio waveform, a keyframe curve. */
+:is(.grade, .showcase, .platforms, .process, .contact) { position: relative; isolation: isolate; }
+:is(.grade, .showcase, .platforms, .process, .contact)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: -3rem;
+  inset-inline: calc(50% - 50vw);
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.grade::before {
+  background-image: url("../assets/bg/wheels.svg");
+  background-size: min(64vw, 1040px) auto;
+  background-position: right -5vw center;
+  opacity: .13;
+}
+.showcase::before {
+  background-image: url("../assets/bg/strip.svg");
+  background-repeat: repeat-x;
+  background-size: auto clamp(96px, 10vw, 150px);
+  background-position: left bottom 3.5rem;
+  opacity: .13;
+}
+.platforms::before {
+  background-image: url("../assets/bg/guides.svg");
+  background-size: min(100vw, 1600px) auto;
+  background-position: center bottom;
+  opacity: .1;
+}
+.process::before {
+  background-image: url("../assets/bg/tracks.svg");
+  background-repeat: repeat-x;
+  background-size: 1600px auto;
+  background-position: left center;
+  opacity: .09;
+}
+/* The edit suite photo again at the close, mirrored and dimmed. */
+.contact::before {
+  inset-block: -6rem -4rem;
+  transform: scaleX(-1);
+  background:
+    linear-gradient(180deg, #0F1115 0%, rgba(15, 17, 21, .74) 32%, rgba(15, 17, 21, .8) 68%, #0F1115 100%),
+    url("../images/hero-suite.jpg") center / cover no-repeat;
+  background:
+    linear-gradient(180deg, #0F1115 0%, rgba(15, 17, 21, .74) 32%, rgba(15, 17, 21, .8) 68%, #0F1115 100%),
+    image-set(url("../images/hero-suite.webp") type("image/webp"), url("../images/hero-suite.jpg") type("image/jpeg")) center / cover no-repeat;
+}
+.panel { position: relative; isolation: isolate; overflow: hidden; }
+.panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.scope::before {
+  background-image: url("../assets/bg/wave.svg");
+  background-size: 100% auto;
+  background-position: center bottom -8px;
+  opacity: .14;
+}
+.brief::before {
+  background-image: url("../assets/bg/curve.svg");
+  background-size: min(56%, 720px) auto;
+  background-position: right 2rem top 2rem;
+  opacity: .16;
 }

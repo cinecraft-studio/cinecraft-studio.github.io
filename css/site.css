@@ -199,13 +199,40 @@ figcaption { margin-block-start: .7rem; font-size: .9375rem; line-height: 1.35; 
 .compare__range::-moz-range-thumb { inline-size: 44px; block-size: 100%; background: transparent; border: 0; }
 .compare:has(.compare__range:focus-visible) .compare__knob { outline: 3px solid var(--cyan); outline-offset: 3px; }
 
-/* Formats */
-.formats { display: flex; gap: var(--gap); align-items: flex-start; }
-.fmt { min-inline-size: 0; }
-.fmt .frame { border-radius: 12px; }
-.fmt--wide { flex: 1.778 1 0; }
-.fmt--tall { flex: .5625 1 0; }
-.fmt--scope { flex: 2.388 1 0; }
+/* Platforms: one sample frame cropped to each platform's shape, with its logo and a player bar in its colour */
+.platforms__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.778fr) minmax(0, .8fr) minmax(0, .5625fr) minmax(0, .5625fr);
+  column-gap: var(--gap);
+}
+.pf { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 1.1rem; min-inline-size: 0; }
+.pf__screen {
+  position: relative;
+  align-self: end;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--navy);
+}
+.pf__screen .frame { border-radius: 0; }
+.pf__bar {
+  position: absolute;
+  inset-inline: 12px;
+  inset-block-end: 12px;
+  block-size: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .32);
+}
+.pf__bar > span { display: block; inline-size: var(--played); block-size: 100%; background: var(--pf); }
+.pf--yt { --pf: #FF0000; --played: 42%; }
+.pf--fb { --pf: #1877F2; --played: 64%; }
+.pf--ig { --pf: linear-gradient(90deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5); --played: 55%; }
+.pf--tt { --pf: linear-gradient(90deg, #25F4EE, #FE2C55); --played: 30%; }
+.pf__meta { display: grid; align-content: start; gap: .2rem; overflow-wrap: anywhere; }
+.pf__logo { display: block; inline-size: auto; block-size: 30px; margin-block-end: .55rem; }
+.pf__name { font-size: 1.0625rem; font-weight: 650; color: var(--white); }
+.pf__spec { font-size: .9375rem; line-height: 1.4; color: var(--muted); }
 
 /* Scope lists, with one-colour icons */
 .list h3 {
@@ -360,8 +387,11 @@ figcaption { margin-block-start: .7rem; font-size: .9375rem; line-height: 1.35; 
 
 @media (max-width: 860px) {
   body { font-size: 1.0625rem; }
-  .formats { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
-  .fmt--wide { grid-column: 1 / -1; }
+  .platforms__row { grid-template-columns: minmax(0, .8fr) minmax(0, .5625fr) minmax(0, .5625fr); column-gap: .75rem; }
+  .pf--yt { grid-column: 1 / -1; margin-block-end: 1.75rem; }
+  .pf__logo { block-size: 26px; }
+  .pf__name { font-size: 1rem; }
+  .pf__spec { font-size: .875rem; }
   .track { grid-template-columns: 1fr; }
   .clip { min-block-size: 6.5rem; }
   .track-wrap { padding-block-start: 0; }

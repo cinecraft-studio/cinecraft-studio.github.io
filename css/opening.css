@@ -1,5 +1,7 @@
 /* Opening: logo and menu, the offer on the left, the editor framed like a clip on the right. */
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
   grid-template-rows: auto 1fr;
@@ -14,6 +16,24 @@
   margin-inline: auto;
   padding: clamp(1rem, 2.2vw, 1.75rem) var(--side) clamp(3.5rem, 7vw, 7rem);
 }
+/* The edit suite photo, full width behind the opening, darkened where the words sit. */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline: calc(50% - 50vw);
+  background:
+    linear-gradient(180deg, rgba(15, 17, 21, .55) 0%, rgba(15, 17, 21, 0) 22%, rgba(15, 17, 21, 0) 70%, #0F1115 100%),
+    linear-gradient(90deg, rgba(15, 17, 21, .95) 0%, rgba(15, 17, 21, .86) 34%, rgba(15, 17, 21, .5) 62%, rgba(15, 17, 21, .38) 100%),
+    url("../images/hero-suite.jpg") center / cover no-repeat;
+  background:
+    linear-gradient(180deg, rgba(15, 17, 21, .55) 0%, rgba(15, 17, 21, 0) 22%, rgba(15, 17, 21, 0) 70%, #0F1115 100%),
+    linear-gradient(90deg, rgba(15, 17, 21, .95) 0%, rgba(15, 17, 21, .86) 34%, rgba(15, 17, 21, .5) 62%, rgba(15, 17, 21, .38) 100%),
+    image-set(url("../images/hero-suite.webp") type("image/webp"), url("../images/hero-suite.jpg") type("image/jpeg")) center / cover no-repeat;
+  pointer-events: none;
+}
+
 .hero > .menu {
   grid-area: menu;
   display: flex;
@@ -61,21 +81,6 @@
   box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .8);
 }
 .reel img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
-.reel__tc {
-  position: absolute;
-  inset-block-start: 14px;
-  inset-inline-start: 14px;
-  padding: .3em .75em;
-  border-radius: 999px;
-  background: rgba(15, 17, 21, .62);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  color: var(--white);
-  font-size: .875rem;
-  font-weight: 550;
-  font-variant-numeric: tabular-nums;
-  z-index: 2;
-}
 /* Editing timeline laid over the bottom of the photo, on a dark fade. */
 .reel::after {
   content: "";
@@ -107,4 +112,14 @@
   }
   .hero__title { font-size: clamp(1.6rem, 7.6vw, 4.25rem); }
   .hero__reel { justify-self: start; inline-size: min(100%, 460px); }
+  .hero::before {
+    inset-block: 0 auto;
+    block-size: min(100%, 900px);
+    background:
+      linear-gradient(180deg, rgba(15, 17, 21, .8) 0%, rgba(15, 17, 21, .7) 55%, #0F1115 100%),
+      url("../images/hero-suite.jpg") 38% center / cover no-repeat;
+    background:
+      linear-gradient(180deg, rgba(15, 17, 21, .8) 0%, rgba(15, 17, 21, .7) 55%, #0F1115 100%),
+      image-set(url("../images/hero-suite.webp") type("image/webp"), url("../images/hero-suite.jpg") type("image/jpeg")) 38% center / cover no-repeat;
+  }
 }
