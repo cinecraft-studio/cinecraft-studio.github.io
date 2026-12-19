@@ -122,7 +122,6 @@
           <source srcset="images/founder.webp" type="image/webp">
           <img src="images/founder.jpg" width="800" height="1000" alt="Portrait of the Cinecraft Studio editor at a desk with a microphone, in front of blue-lit frames." fetchpriority="high">
         </picture>
-        <span class="reel__tc" aria-hidden="true">00:00:12:04</span>
         <svg class="reel__timeline" viewBox="0 0 400 64" aria-hidden="true">
         <rect x="0" y="6" width="104" height="24" rx="5" fill="#0B1B3D" stroke="#22407e"/>
         <rect x="108" y="6" width="96" height="24" rx="5" fill="#0066FF"/>
@@ -164,26 +163,58 @@
     <h2 class="display showcase__title" id="work-h">Selected work</h2>
   </section>
 
-  <!-- 4. Formats -->
-  <section class="section formats-wrap" aria-labelledby="formats-h">
-    <div class="section-head">
-      <h2 class="display section-title" id="formats-h">Cut for every screen</h2>
-      <p class="section-lead">Wide for YouTube, tall for Reels and Shorts, cinemascope for film. Tell us where the video will run and we edit it for that screen.</p>
+  <!-- 4. Platforms -->
+  <section class="section platforms" id="platforms" aria-labelledby="platforms-h">
+    <div class="platforms__head">
+      <h2 class="display section-title" id="platforms-h">Cut for every platform</h2>
+      <p class="section-lead">Each platform has its own shape. Tell us where the video will run and we deliver a version sized for each one.</p>
     </div>
-    <div class="formats">
-      <figure class="fmt fmt--wide">
-        <svg class="frame" viewBox="0 0 1600 900" role="img" aria-label="Sample wide frame: a figure walking across dunes at first light."><use href="#scene-dunes" width="1600" height="900"/></svg>
-        <figcaption>YouTube, 16:9</figcaption>
-      </figure>
-      <figure class="fmt fmt--tall">
-        <svg class="frame" viewBox="0 0 506 900" role="img" aria-label="Sample tall frame: buildings at night."><use href="#scene-night" width="506" height="900"/></svg>
-        <figcaption>Reels and Shorts, 9:16</figcaption>
-      </figure>
-      <figure class="fmt fmt--scope">
-        <svg class="frame" viewBox="0 0 1600 670" role="img" aria-label="Sample cinemascope frame: a lake at blue hour."><use href="#scene-dusk" width="1600" height="670"/></svg>
-        <figcaption>Film, 2.39:1</figcaption>
-      </figure>
-    </div>
+    <ul class="platforms__row">
+      <li class="pf pf--yt">
+        <div class="pf__screen">
+          <svg class="frame" viewBox="0 0 1600 900" role="img" aria-label="Sample 16:9 frame: a figure walking across dunes at first light."><use href="#scene-dunes" width="1600" height="900"/></svg>
+          <span class="pf__bar" aria-hidden="true"><span></span></span>
+        </div>
+        <div class="pf__meta">
+          <img class="pf__logo" src="assets/icons/youtube.svg" width="40" height="28" alt="">
+          <p class="pf__name">YouTube</p>
+          <p class="pf__spec">16:9 videos and 9:16 Shorts</p>
+        </div>
+      </li>
+      <li class="pf pf--fb">
+        <div class="pf__screen">
+          <svg class="frame" viewBox="0 0 720 900" role="img" aria-label="Sample 4:5 frame: a lake at blue hour."><use href="#scene-dusk" width="720" height="900"/></svg>
+          <span class="pf__bar" aria-hidden="true"><span></span></span>
+        </div>
+        <div class="pf__meta">
+          <img class="pf__logo" src="assets/icons/facebook.svg" width="40" height="40" alt="">
+          <p class="pf__name">Facebook</p>
+          <p class="pf__spec">4:5 feed videos and 9:16 Reels</p>
+        </div>
+      </li>
+      <li class="pf pf--ig">
+        <div class="pf__screen">
+          <svg class="frame" viewBox="0 0 506 900" role="img" aria-label="Sample 9:16 frame: buildings at night."><use href="#scene-night" width="506" height="900"/></svg>
+          <span class="pf__bar" aria-hidden="true"><span></span></span>
+        </div>
+        <div class="pf__meta">
+          <img class="pf__logo" src="assets/icons/instagram.svg" width="40" height="40" alt="">
+          <p class="pf__name">Instagram</p>
+          <p class="pf__spec">9:16 Reels and Stories</p>
+        </div>
+      </li>
+      <li class="pf pf--tt">
+        <div class="pf__screen">
+          <svg class="frame" viewBox="0 0 506 900" role="img" aria-label="Sample 9:16 frame: mountains and a lake at blue hour."><use href="#scene-dusk" width="506" height="900"/></svg>
+          <span class="pf__bar" aria-hidden="true"><span></span></span>
+        </div>
+        <div class="pf__meta">
+          <img class="pf__logo" src="assets/icons/tiktok.svg" width="35" height="40" alt="">
+          <p class="pf__name">TikTok</p>
+          <p class="pf__spec">9:16 videos with captions</p>
+        </div>
+      </li>
+    </ul>
   </section>
 
   <!-- 5. Scope -->
@@ -298,7 +329,7 @@
 
 <footer class="site-footer">
   <a class="site-footer__brand" href="#top"><img src="assets/brand/icon.png" width="218" height="218" alt=""><span>Cinecraft Studio</span></a>
-  <p>&copy; 2026 Cinecraft Studio. Sample frames drawn for this page.</p>
+  <p>&copy; 2026 Cinecraft Studio. Sample frames drawn for this page. YouTube, Instagram, Facebook and TikTok names and logos are trademarks of their owners.</p>
   <a href="#top">Back to top</a>
 </footer>
 

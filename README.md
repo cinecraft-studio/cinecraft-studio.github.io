@@ -21,7 +21,14 @@ Logo files, cut from the brand sheet:
 - `assets/brand/logo-lockup.png`: the logo with the wordmark, on a transparent background (for dark backgrounds).
 - `assets/brand/icon.png`: the app icon. `favicon-64.png` is a small copy for the browser tab.
 
-The photo is `images/founder.jpg` with a smaller `founder.webp` copy. Replace both to change it.
+The portrait is `images/founder.jpg` with a smaller `founder.webp` copy. Replace both to change it.
+
+`images/hero-suite.webp` (with a `.jpg` copy) is the edit-suite photo behind the opening, and again, mirrored and dimmed, behind "Send us the footage". The darkening over it is set in `css/opening.css` and `css/body.css`.
+
+## Platforms and textures
+
+- The "Cut for every platform" section shows the YouTube, Facebook, Instagram and TikTok logos from `assets/icons/`. They come from gilbarbara/logos (CC0); `assets/icons/icons-credits.json` lists the source of each. Instagram and TikTok use their light versions so they show on the dark page. The names and logos are trademarks of their owners, as the footer says.
+- The faint line drawings behind the sections are in `assets/bg/`: grading wheels, a film strip, framing guides, timeline tracks, an audio waveform and a keyframe curve. Each section's strength is the `opacity` in the texture block at the end of `css/body.css`.
 
 ## Still to change
 
@@ -56,7 +63,9 @@ css/body.css           layout of the sections below it
 css/button.css         the blue button
 js/main.js             before/after slider, quote form, timeline motion
 assets/brand/          logo, app icon, favicon
-images/                the photo
+assets/icons/          platform logos and their credits
+assets/bg/             the faint section textures
+images/                the portrait and the edit-suite photo
 assets/                embedded fonts (Figtree, Anybody) and the menu script
 ```
 
