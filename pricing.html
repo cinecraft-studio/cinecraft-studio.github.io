@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing | Cinecraft Studio</title>
+<meta name="description" content="Monthly editing plans from $249 a month, and starting rates for reels, YouTube videos, ads, podcasts, weddings, real estate, music videos and animation.">
+<link rel="canonical" href="https://cinecraft-studio.github.io/pricing.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0F1115">
+<link rel="icon" type="image/png" href="assets/brand/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/brand/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cinecraft-studio.github.io/pricing.html">
+<meta property="og:site_name" content="Cinecraft Studio">
+<meta property="og:title" content="Pricing | Cinecraft Studio">
+<meta property="og:description" content="Monthly editing plans and starting rates for every kind of video.">
+<meta property="og:image" content="https://cinecraft-studio.github.io/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/font.css">
+<link rel="stylesheet" href="assets/menu.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/opening.css">
+<link rel="stylesheet" href="css/button.css">
+<link rel="stylesheet" href="css/body.css">
+<link rel="stylesheet" href="css/pricing.css">
+<script src="assets/menu.js" defer></script>
+<script src="js/pricing-data.js" defer></script>
+<script src="js/pricing.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#plans">Skip to the content</a>
+
+<header class="page-top" id="top">
+  <nav class="menu" data-ts-menu aria-label="Main">
+    <a class="brand" href="index.html" rel="home"><img src="assets/brand/logo-lockup.png" width="482" height="148" alt="Cinecraft Studio, home page"></a>
+    <a href="index.html#work">Work</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#process">Process</a>
+    <a href="pricing.html" aria-current="page">Pricing</a>
+    <a class="menu-cta" href="index.html#brief" data-ts-keep>Get a quote</a>
+  </nav>
+  <div class="page-hero">
+    <h1 class="display">Clear pricing. <span>Exceptional edits.</span></h1>
+    <p class="section-lead">From scroll-stopping short-form videos to polished brand films, choose the editing support that fits your content goals.</p>
+    <p class="note">Every amount on this page is a starting price in US dollars. Your final quote depends on footage length, editing complexity, deliverables and turnaround time.</p>
+  </div>
+</header>
+
+<main>
+  <!-- Every price on this page comes from js/pricing-data.js. -->
+
+  <section class="section pricing-block" id="plans" aria-labelledby="plans-h">
+    <div class="section-head">
+      <h2 class="display section-title" id="plans-h">Consistent editing, month after month.</h2>
+    </div>
+    <ul class="plans" role="list" data-plans></ul>
+    <ul class="plan-notes" role="list" data-plan-notes></ul>
+  </section>
+
+  <section class="section pricing-block" id="popular" aria-labelledby="popular-h">
+    <div class="section-head">
+      <h2 class="display section-title" id="popular-h">Need a single video? Start here.</h2>
+    </div>
+    <ul class="rates" role="list" data-popular="all"></ul>
+  </section>
+
+  <section class="section pricing-block" id="rates" aria-labelledby="rates-h">
+    <div class="section-head">
+      <h2 class="display section-title" id="rates-h">Every service and its starting rate</h2>
+      <p class="section-lead">Pick a category to see its services.</p>
+    </div>
+    <div data-ratecard></div>
+  </section>
+
+  <section class="section pricing-block" id="addons" aria-labelledby="addons-h">
+    <div class="section-head">
+      <h2 class="display section-title" id="addons-h">Customize your project</h2>
+      <p class="section-lead">Optional extras for a single video or a plan.</p>
+    </div>
+    <ul class="rates" role="list" data-addons></ul>
+    <p class="addons-note" data-addons-note></p>
+  </section>
+
+  <section class="section pricing-block" id="faq" aria-labelledby="faq-h">
+    <div class="section-head">
+      <h2 class="display section-title" id="faq-h">Pricing questions</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Are these fixed prices?</summary>
+        <p>No. Prices shown are starting rates. Your final quote depends on footage length, complexity, deliverables, and turnaround time.</p>
+      </details>
+      <details>
+        <summary>What do I need to provide?</summary>
+        <p>Please provide your raw footage, project brief, preferred format, brand assets (if applicable), and any reference videos.</p>
+      </details>
+      <details>
+        <summary>How many revisions are included?</summary>
+        <p>The number of revision rounds depends on the selected monthly plan or the agreed one-off project scope. Additional rounds may be charged separately.</p>
+      </details>
+      <details>
+        <summary>How long does editing take?</summary>
+        <p>Turnaround depends on project length and complexity. I confirm the delivery schedule before work begins.</p>
+      </details>
+      <details>
+        <summary>Can I request a custom package?</summary>
+        <p>Yes. Send me your requirements and I'll put together a tailored quote.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="custom" aria-labelledby="custom-h">
+    <div class="panel pricing-cta">
+      <h2 class="display section-title" id="custom-h">Tell me about your project</h2>
+      <p>Every project is different. Tell me what you're creating, and I'll put together a tailored quote.</p>
+      <a class="ts-button" href="index.html#brief">Request a quote</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="site-footer__brand" href="index.html"><img src="assets/brand/icon.png" width="218" height="218" alt=""><span>Cinecraft Studio</span></a>
+  <p>&copy; 2026 Cinecraft Studio. All prices are starting rates in US dollars.</p>
+  <a href="#top">Back to top</a>
+</footer>
+
+</body>
+</html>
