@@ -131,6 +131,9 @@ figcaption { margin-block-start: .7rem; font-size: .9375rem; line-height: 1.35; 
   -webkit-user-select: none;
 }
 .compare .frame { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border-radius: 0; }
+/* A finished before/after picture (left half before, right half after): shown as it is, with no handle. */
+.compare--still { aspect-ratio: 1600 / 867; margin: 0; }
+.compare--still .frame { object-fit: cover; }
 .compare__before {
   filter: saturate(.28) contrast(.7) brightness(1.16);
   clip-path: inset(0 calc(100% - var(--x)) 0 0);
@@ -214,7 +217,10 @@ figcaption { margin-block-start: .7rem; font-size: .9375rem; line-height: 1.35; 
   border-radius: 14px;
   background: var(--navy);
 }
-.pf__screen .frame { border-radius: 0; }
+.pf__screen .frame { border-radius: 0; object-fit: cover; }
+.pf--yt .frame { aspect-ratio: 16 / 9; }
+.pf--fb .frame { aspect-ratio: 4 / 5; }
+.pf--ig .frame, .pf--tt .frame { aspect-ratio: 9 / 16; }
 .pf__bar {
   position: absolute;
   inset-inline: 12px;
@@ -356,6 +362,42 @@ figcaption { margin-block-start: .7rem; font-size: .9375rem; line-height: 1.35; 
 }
 .preview p { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1rem; line-height: 1.6; color: #d5ddec; }
 .note { margin-block-start: .9rem; max-inline-size: 40ch; font-size: .9375rem; line-height: 1.45; color: var(--muted); }
+
+/* WhatsApp: a quieter pill next to the blue button, with the real logo. */
+.wa-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-block-size: 48px;
+  padding: .65em 1.3em;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 999px;
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+.wa-button img { inline-size: 20px; block-size: 20px; }
+.wa-button:hover { border-color: #25D366; }
+@media (prefers-reduced-motion: no-preference) {
+  .wa-button { transition: border-color 200ms ease; }
+}
+
+/* Gmail and WhatsApp: round white tiles with the real logos and no text. */
+.reach {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .8);
+}
+.reach img { display: block; }
+.reach:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .reach { transition: transform 200ms cubic-bezier(.23, 1, .32, 1); }
+  .reach:hover { transform: translateY(-3px); }
+}
 
 /* Footer */
 .site-footer {

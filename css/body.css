@@ -6,29 +6,167 @@
   padding-inline: var(--side);
 }
 
-/* 2. Before and after: picture leads, words beside it. */
+/* 4. Before and after: picture leads, words beside it. */
 .grade {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
   gap: clamp(1.75rem, 4.5vw, 5rem);
   align-items: center;
-  margin-block-start: clamp(2rem, 5vw, 5rem);
+  margin-block-start: clamp(6rem, 11vw, 11rem);
 }
 
-/* 3. Selected work: one wide frame running off the right edge, the title over its corner. */
-.showcase { margin-block-start: clamp(6rem, 12vw, 13rem); }
-.showcase__frame { margin-inline: clamp(0px, 14vw, 18rem) calc(-1 * var(--side)); }
-.showcase__frame .frame { border-radius: 20px 0 0 20px; }
-.showcase__frame figcaption { text-align: end; padding-inline-end: var(--side); }
-.showcase__title {
+/* 2. Selected work: the title and lead, then reels in tall cards and longer videos in wide ones. */
+.work { margin-block-start: clamp(4rem, 8vw, 8rem); display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
+.work__head { display: grid; gap: clamp(1rem, 2vw, 1.75rem); }
+.work__head .section-lead { max-inline-size: 44ch; }
+.work__title { font-size: clamp(3.25rem, 8.4vw, 9rem); line-height: .9; }
+.work__group { display: grid; gap: 1.25rem; }
+.work__label { font-size: 1.125rem; font-weight: 650; color: var(--cyan); }
+.work__grid { display: grid; gap: clamp(1.5rem, 2.4vw, 2.25rem) clamp(.9rem, 1.6vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
+.work__grid--tall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.work__grid--wide { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.work-card--wide { grid-column: span 3; }
+.work-card--wide:nth-child(-n + 3) { grid-column: span 4; }
+
+.work-card a { display: grid; gap: .8rem; color: var(--white); text-decoration: none; }
+.work-card__media {
   position: relative;
-  z-index: 1;
-  margin-block-start: calc(-1 * clamp(2rem, 7vw, 8rem));
-  font-size: clamp(3.25rem, 10.5vw, 11rem);
-  line-height: .9;
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 16px;
+  background: var(--navy);
+}
+.work-card--tall .work-card__media { aspect-ratio: 9 / 16; }
+.work-card--wide .work-card__media { aspect-ratio: 16 / 9; }
+.work-card__media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.work-card__play {
+  position: absolute;
+  inset-inline-start: 12px;
+  inset-block-end: 12px;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .7);
+}
+.work-card__play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 14px;
+  block-size: 16px;
+  translate: 2px 0;
+  background: var(--white);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.work-card__title { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.work-card a:focus-visible { outline: none; }
+.work-card a:focus-visible .work-card__media { outline: 3px solid var(--cyan); outline-offset: 3px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-card__media img { transition: scale 400ms cubic-bezier(.23, 1, .32, 1); }
+  .work-card__play { transition: scale 200ms ease-out; }
+  .work-card a:hover img { scale: 1.04; }
+  .work-card a:hover .work-card__play { scale: 1.1; }
+}
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* 4. Platforms: heading and lead side by side, the four screens under them. */
+/* The player: a modal dialog with the Drive player inside, shaped to the video. */
+.player {
+  /* Sized from the screen height too, so the whole box always fits and never needs a scrollbar. */
+  inline-size: min(calc(100vw - 2rem), 1120px, calc((100svh - 11rem) * 16 / 9 + 2.5rem));
+  max-block-size: calc(100svh - 2rem);
+  overflow: hidden;
+  padding: clamp(.9rem, 2vw, 1.25rem);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--text);
+}
+.player[data-shape="tall"] { inline-size: min(calc(100vw - 2rem), calc((100svh - 11rem) * 9 / 16 + 2.5rem), 460px); }
+.player::backdrop { background: rgba(4, 7, 14, .86); }
+.player__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-end: .9rem; }
+.player__title { font-weight: 650; font-size: 1.0625rem; }
+.player__close {
+  position: relative;
+  flex: none;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.player__close::before, .player__close::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 16px;
+  block-size: 2px;
+  border-radius: 1px;
+  background: var(--white);
+  rotate: 45deg;
+}
+.player__close::after { rotate: -45deg; }
+.player__screen { overflow: hidden; border-radius: 12px; background: #000; aspect-ratio: 16 / 9; }
+.player[data-shape="tall"] .player__screen { aspect-ratio: 9 / 16; }
+.player__screen iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; }
+.player__nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-block-start: .9rem; }
+.player__step {
+  min-block-size: 44px;
+  padding: .5em 1.1em;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.player__drive { color: var(--muted); font-size: .9375rem; }
+.player__close:hover, .player__step:hover { border-color: var(--cyan); }
+@media (prefers-reduced-motion: no-preference) {
+  .player[open] { animation: player-in 220ms cubic-bezier(.23, 1, .32, 1); }
+  .player[open]::backdrop { animation: backdrop-in 220ms ease-out; }
+}
+@keyframes player-in { from { opacity: 0; scale: .97; } }
+@keyframes backdrop-in { from { opacity: 0; } }
+
+/* 3. About: the portrait, then Rayhan's own words and one way to start. */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6.5rem);
+  align-items: center;
+  margin-block-start: clamp(6rem, 12vw, 12rem);
+}
+.about__portrait { margin: 0; }
+.about__portrait img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+.about__copy { display: grid; justify-items: start; gap: 1.1rem; max-inline-size: 58ch; }
+.about__title { margin-block-end: .5rem; font-size: clamp(2.75rem, 6.4vw, 6.75rem); line-height: .95; }
+.about__title > span { display: block; color: var(--cyan); }
+.about__copy p { font-size: 1.125rem; line-height: 1.65; color: var(--muted); }
+.about__copy .about__lead { font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.45; color: var(--white); }
+.about__copy .ts-button { margin-block-start: .9rem; }
+
+/* 5. Platforms: heading and lead side by side, the four screens under them. */
 .platforms { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
 .platforms__head {
   display: grid;
@@ -64,38 +202,38 @@
 .brief__preview { grid-area: preview; }
 .brief__action { margin-block-start: 1.5rem; }
 
-/* 8. Contact: the closing line is the biggest type after the work title. */
+/* 9. Contact: the closing line across the page, then the ways to get in touch. */
 .contact { display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
-.contact__title { font-size: clamp(2.75rem, 8vw, 8.5rem); line-height: .95; }
+.contact__title { font-size: clamp(2.75rem, 7.4vw, 8rem); line-height: .95; }
 .contact__title > span { display: block; color: var(--cyan); }
-.contact__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
-}
-.contact__facts { display: grid; grid-template-columns: auto minmax(0, 36ch); gap: clamp(1.5rem, 4vw, 4rem); }
+.contact__row { display: grid; gap: 2rem; }
+.contact__facts { display: grid; gap: 1.5rem; }
+.contact__wide { grid-column: 1 / -1; max-inline-size: 48ch; }
 .contact__facts dt { margin-block-end: .3rem; font-size: 1rem; font-weight: 650; color: var(--cyan); }
-.contact__facts dd { font-size: 1.1875rem; line-height: 1.5; }
-.contact__facts a { color: var(--white); font-weight: 600; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; }
+.contact__facts dd { font-size: 1.1875rem; line-height: 1.5; overflow-wrap: anywhere; }
+.contact__actions, .brief__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.1rem; }
 
 @media (max-width: 860px) {
   .grade, .platforms__head, .scope, .brief { grid-template-columns: minmax(0, 1fr); }
   .grade .section-head { order: -1; }
   .brief { grid-template-areas: "title" "fields" "preview"; }
   .scope__lists { grid-template-columns: minmax(0, 1fr); }
-  .showcase__frame { margin-inline: 0 calc(-1 * var(--side)); display: flex; flex-direction: column-reverse; }
-  .showcase__frame figcaption { margin-block: 0 .7rem; }
-  .showcase__title { margin-block-start: calc(-1 * clamp(1rem, 6vw, 2rem)); font-size: clamp(1.6rem, 15vw, 6rem); }
-  .contact__facts { grid-template-columns: minmax(0, 1fr); }
+  .work__title { font-size: clamp(1.6rem, 15vw, 6rem); }
+  .work__grid--tall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work__grid--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-card--wide, .work-card--wide:nth-child(-n + 3) { grid-column: auto; }
+  .work-card--wide:first-child { grid-column: 1 / -1; }
+  .player__drive { display: none; }
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .about__portrait { inline-size: min(100%, 320px); }
+  .about__title { font-size: clamp(2.25rem, 12vw, 5rem); }
   .contact__title { font-size: clamp(1.6rem, 11vw, 5rem); }
 }
 
 /* Light editing textures behind the sections, each tied to what the section is about:
    grading wheels, a film strip, framing guides, timeline tracks, an audio waveform, a keyframe curve. */
-:is(.grade, .showcase, .platforms, .process, .contact) { position: relative; isolation: isolate; }
-:is(.grade, .showcase, .platforms, .process, .contact)::before {
+:is(.grade, .work, .platforms, .process, .contact) { position: relative; isolation: isolate; }
+:is(.grade, .work, .platforms, .process, .contact)::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -110,7 +248,7 @@
   background-position: right -5vw center;
   opacity: .13;
 }
-.showcase::before {
+.work::before {
   background-image: url("../assets/bg/strip.svg");
   background-repeat: repeat-x;
   background-size: auto clamp(96px, 10vw, 150px);

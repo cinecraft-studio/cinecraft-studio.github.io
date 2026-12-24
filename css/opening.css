@@ -34,7 +34,7 @@
   pointer-events: none;
 }
 
-.hero > .menu {
+:is(.hero, .page-top) > .menu {
   grid-area: menu;
   display: flex;
   flex-wrap: wrap;
@@ -43,16 +43,16 @@
   font-size: 1.0625rem;
   font-weight: 550;
 }
-.hero > .menu > .brand { margin-inline-end: auto; display: inline-flex; }
-.hero > .menu > .brand img { display: block; inline-size: auto; block-size: clamp(40px, 3.7vw, 56px); }
-.hero > .menu > a:not(.brand) { color: var(--text); }
-.hero > .menu > .menu-cta {
+:is(.hero, .page-top) > .menu > .brand { margin-inline-end: auto; display: inline-flex; }
+:is(.hero, .page-top) > .menu > .brand img { display: block; inline-size: auto; block-size: clamp(40px, 3.7vw, 56px); }
+:is(.hero, .page-top) > .menu > a:not(.brand) { color: var(--text); }
+:is(.hero, .page-top) > .menu > .menu-cta {
   padding: .55em 1.15em;
   border: 1px solid rgba(255, 255, 255, .32);
   border-radius: 999px;
   text-decoration: none;
 }
-.hero > .menu > .menu-cta:hover { border-color: var(--cyan); }
+:is(.hero, .page-top) > .menu > .menu-cta:hover { border-color: var(--cyan); }
 
 .hero__copy {
   grid-area: copy;
@@ -70,36 +70,43 @@
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
 .hero__actions .ts-button { font-size: 1.0625rem; }
 
-.hero__reel { grid-area: reel; justify-self: end; inline-size: min(100%, 520px); }
-.reel {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--navy);
-  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .8);
+/* Four reels on a tilted wall: two columns, the second one dropped a little. */
+.hero__reels {
+  --card-h: min(32svh, 320px);
+  grid-area: reel;
+  justify-self: end;
+  align-self: center;
+  display: flex;
+  gap: 16px;
+  transform: perspective(1600px) rotateX(6deg) rotateY(-14deg) rotateZ(2deg);
 }
-.reel img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
-/* Editing timeline laid over the bottom of the photo, on a dark fade. */
-.reel::after {
+.reel-col { display: flex; flex-direction: column; gap: 16px; }
+.reel-col--offset { margin-block-start: calc(var(--card-h) * .24); }
+.reel-card {
+  position: relative;
+  inline-size: calc(var(--card-h) * 9 / 16);
+  aspect-ratio: 9 / 16;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 18px;
+  background: var(--navy);
+  box-shadow: 0 34px 60px -26px rgba(0, 0, 0, .9);
+}
+.reel-card img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+/* A player bar on each card, like the platform screens further down. */
+.reel-card::after {
   content: "";
   position: absolute;
-  inset: auto 0 0 0;
-  z-index: 1;
-  block-size: 34%;
-  background: linear-gradient(180deg, rgba(15, 17, 21, 0), rgba(15, 17, 21, .9));
-  pointer-events: none;
+  inset-inline: 10px;
+  inset-block-end: 10px;
+  block-size: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cyan) var(--played, 40%), rgba(255, 255, 255, .35) var(--played, 40%));
 }
-.reel__timeline {
-  position: absolute;
-  inset-inline: 16px;
-  inset-block-end: 16px;
-  z-index: 2;
-  display: block;
-  inline-size: calc(100% - 32px);
-  block-size: auto;
-  overflow: visible;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .reel-card { transition: transform 300ms cubic-bezier(.23, 1, .32, 1); }
+  .reel-card:hover { transform: translateY(-8px); }
 }
 
 @media (max-width: 860px) {
@@ -111,7 +118,15 @@
     row-gap: 2.25rem;
   }
   .hero__title { font-size: clamp(1.6rem, 7.6vw, 4.25rem); }
-  .hero__reel { justify-self: start; inline-size: min(100%, 460px); }
+  .hero__reels {
+    justify-self: center;
+    inline-size: min(100%, 480px);
+    transform: perspective(1400px) rotateX(4deg) rotateY(-8deg) rotateZ(1deg);
+  }
+  .reel-col { flex: 1 1 0; min-inline-size: 0; gap: 12px; }
+  .hero__reels { gap: 12px; }
+  .reel-card { inline-size: 100%; border-radius: 14px; }
+  .reel-col--offset { margin-block-start: 18%; }
   .hero::before {
     inset-block: 0 auto;
     block-size: min(100%, 900px);
