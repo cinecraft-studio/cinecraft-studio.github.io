@@ -57,6 +57,10 @@ Both live once in `index.html`: the Gmail link's `data-email` and the WhatsApp l
 - "Choose Starter / Growth / Professional" opens the quote form with that plan picked in the new "Monthly plan" field. There is no checkout or payment on the site.
 - The prices came from `video_editing_agency_pricing_brief.md`. That brief says they are suggested rates: check them against your editing time and fees before going live.
 
+## Updating the live site
+
+Stylesheet and script links end in `?v=20261225`. GitHub Pages lets browsers keep those files for 10 minutes, so after changing any CSS or JS file, change that number in `index.html`, `pricing.html` and `404.html` (for example to the day's date). Visitors then get the new files straight away instead of a mix of old and new.
+
 ## Sharing and search
 
 - `images/og.jpg` (1200×630) is the picture shown when the link is shared on WhatsApp, Facebook, LinkedIn or X. The tags are in the `<head>` of `index.html`.
