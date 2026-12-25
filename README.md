@@ -45,9 +45,13 @@ Both live once in `index.html`: the Gmail link's `data-email` and the WhatsApp l
 
 ## About and before/after
 
-- The About section ("Hi, I'm Rayhan.") holds Rayhan's own text and the portrait (`images/founder.*`). The whole page speaks as "I".
+- The About section ("Hi, I'm Raihan.") holds Raihan's own text and the portrait (`images/founder.*`). The whole page speaks as "I".
 - "See what a grade changes" shows `images/grade/before-after.webp` as it was supplied: the left half is the camera image, the right half is graded. It has no drag handle, because the colours of the left half after grading are not in the picture. Send the raw frame and the graded frame as two separate full images to get the drag slider back. The slider styles and script are still in `css/site.css` and `js/main.js` (`[data-compare]`).
 - The four platform screens use posters from `images/work/`.
+
+## Testimonials
+
+- "What clients say" (home page, `#reviews`, before pricing) shows six quotes exactly as Raihan supplied them on 2026-12-25, as the clients' own words, with the client's name, initials and five stars. To add or change one, edit its `<li class="review">` in `index.html`. Never write or reword a quote for a client.
 
 ## Pricing
 
@@ -57,12 +61,12 @@ Both live once in `index.html`: the Gmail link's `data-email` and the WhatsApp l
 - The add-ons section was taken out on 2026-12-25. Its prices are still in `js/pricing-data.js`; to show them again, add `<ul class="rates" data-addons></ul>` to a page.
 - "Choose Starter / Growth / Professional" opens the quote form with that plan picked in the new "Monthly plan" field. There is no checkout or payment on the site.
 - The quote form also asks "What's your budget?"; the answer goes into the email and WhatsApp message as "Budget: ...".
-- Desktop text sizes from Rayhan's review (2026-12-25) sit in a block marked "Desktop sizes" at the end of `css/site.css`, `css/opening.css`, `css/body.css` and `css/pricing.css`. Phones keep the sizes above those blocks.
+- Desktop text sizes from Raihan's review (2026-12-25) sit in a block marked "Desktop sizes" at the end of `css/site.css`, `css/opening.css`, `css/body.css` and `css/pricing.css`. Phones keep the sizes above those blocks.
 - The prices came from `video_editing_agency_pricing_brief.md`. That brief says they are suggested rates: check them against your editing time and fees before going live.
 
 ## Updating the live site
 
-Stylesheet and script links end in `?v=20261225b`. GitHub Pages lets browsers keep those files for 10 minutes, so after changing any CSS or JS file, change that number in `index.html`, `pricing.html` and `404.html` (for example to the day's date). Visitors then get the new files straight away instead of a mix of old and new.
+Stylesheet and script links end in `?v=20261225d`. GitHub Pages lets browsers keep those files for 10 minutes, so after changing any CSS or JS file, change that number in `index.html`, `pricing.html` and `404.html` (for example to the day's date). Visitors then get the new files straight away instead of a mix of old and new.
 
 ## Sharing and search
 
@@ -70,11 +74,11 @@ Stylesheet and script links end in `?v=20261225b`. GitHub Pages lets browsers ke
 - `sitemap.xml` and `robots.txt` help search engines. After the site has its own domain, add it in Google Search Console and submit the sitemap.
 - `404.html` is shown for any address that does not exist.
 
-## Still to come (needs Rayhan's input)
+## Still to come (needs Raihan's input)
 
 | What | Why |
 |---|---|
-| Testimonials | 3 or more real quotes with the client's name and channel or company, used with permission. |
+| Client photos | Real photos of the clients in "What clients say" (each one confirmed as that person). Until then the cards show initials. |
 | Social links | Instagram, YouTube, LinkedIn, Upwork or Fiverr profiles for the footer. |
 | Own domain and email | For example `cinecraftstudio.com` and `hello@cinecraftstudio.com`. |
 | Showreel and hover previews | Short silent clips cut from the work videos. Google Drive was blocking video downloads when this was built. |
