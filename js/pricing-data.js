@@ -56,7 +56,6 @@ window.CINECRAFT_PRICING = {
 
   planNotes: [
     "Plans are monthly service packages, not unlimited editing.",
-    "Unused video credits do not roll over unless agreed in writing.",
     "You supply the original footage, brand assets and any instructions.",
     "Extra-long videos, complex animation, extensive footage, paid stock assets and rush work may need an additional quote.",
   ],
@@ -141,6 +140,8 @@ window.CINECRAFT_PRICING = {
   ],
 
   // Add-ons. "display" replaces the price text where the add-on is not a dollar amount.
+  // Not shown on the site since Rayhan's review on 2026-12-25 (the add-ons section was taken out of pricing.html).
+  // Kept here so the section can come back: add a <ul class="rates" data-addons> to a page.
   addons: [
     { name: "Subtitles / Captions", price: 8 },
     { name: "Advanced Color Grading", price: 25 },

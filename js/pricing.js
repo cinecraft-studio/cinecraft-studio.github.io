@@ -12,8 +12,9 @@
   const formHere = !!document.querySelector("[data-brief]");
   const planHref = (id) => `${formHere ? "" : "index.html"}?plan=${id}#brief`;
 
+  // A part in brackets, like (5–10 min), stays on one line.
   const rate = (name, priceHtml) =>
-    `<li><span class="rates__name">${esc(name)}</span><span class="rates__price">${priceHtml}</span></li>`;
+    `<li><span class="rates__name">${esc(name).replace(/\([^)]*\)/g, (m) => `<span class="nobr">${m}</span>`)}</span><span class="rates__price">${priceHtml}</span></li>`;
   const from = (n) => `<small>From</small> $${n}`;
 
   for (const box of document.querySelectorAll("[data-plans]")) {

@@ -110,7 +110,7 @@
     const facts = [
       ["Footage", value("amount")],
       ["Link to the footage", value("link")],
-      ["Will be published on", value("where")],
+      ["Budget", value("budget")],
       ["Deadline", value("date") ? readable(value("date")) : ""],
     ].filter(([, v]) => v);
     for (const [k, v] of facts) lines.push(`${k}: ${v}`);
