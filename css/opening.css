@@ -34,7 +34,7 @@
   pointer-events: none;
 }
 
-:is(.hero, .page-top) > .menu {
+.hero > .menu {
   grid-area: menu;
   display: flex;
   flex-wrap: wrap;
@@ -43,16 +43,16 @@
   font-size: 1.0625rem;
   font-weight: 550;
 }
-:is(.hero, .page-top) > .menu > .brand { margin-inline-end: auto; display: inline-flex; }
-:is(.hero, .page-top) > .menu > .brand img { display: block; inline-size: auto; block-size: clamp(40px, 3.7vw, 56px); }
-:is(.hero, .page-top) > .menu > a:not(.brand) { color: var(--text); }
-:is(.hero, .page-top) > .menu > .menu-cta {
+.hero > .menu > .brand { margin-inline-end: auto; display: inline-flex; }
+.hero > .menu > .brand img { display: block; inline-size: auto; block-size: clamp(40px, 3.7vw, 56px); }
+.hero > .menu > a:not(.brand) { color: var(--text); }
+.hero > .menu > .menu-cta {
   padding: .55em 1.15em;
   border: 1px solid rgba(255, 255, 255, .32);
   border-radius: 999px;
   text-decoration: none;
 }
-:is(.hero, .page-top) > .menu > .menu-cta:hover { border-color: var(--cyan); }
+.hero > .menu > .menu-cta:hover { border-color: var(--cyan); }
 
 .hero__copy {
   grid-area: copy;
@@ -69,6 +69,8 @@
 }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
 .hero__actions .ts-button { font-size: 1.0625rem; }
+/* pricing.html: the small print under the lead. */
+.hero__note { max-inline-size: 60ch; font-size: .9375rem; line-height: 1.5; color: var(--muted); }
 
 /* Four reels on a tilted wall: two columns, the second one dropped a little. */
 .hero__reels {
@@ -127,6 +129,9 @@
   .hero__reels { gap: 12px; }
   .reel-card { inline-size: 100%; border-radius: 14px; }
   .reel-col--offset { margin-block-start: 18%; }
+  /* pricing.html keeps the photo on phones but drops the reels, so the plans come sooner. */
+  .hero--page { grid-template-areas: "menu" "copy"; }
+  .hero--page .hero__reels { display: none; }
   .hero::before {
     inset-block: 0 auto;
     block-size: min(100%, 900px);
@@ -137,4 +142,16 @@
       linear-gradient(180deg, rgba(15, 17, 21, .8) 0%, rgba(15, 17, 21, .7) 55%, #0F1115 100%),
       image-set(url("../images/hero-suite.webp") type("image/webp"), url("../images/hero-suite.jpg") type("image/jpeg")) 38% center / cover no-repeat;
   }
+}
+
+/* Desktop sizes from Rayhan's review (2026-12-25). Phones keep the sizes above. */
+@media (min-width: 861px) {
+  .hero > .menu { font-size: calc(1.0625rem + 5px); }
+  .hero > .menu > .brand img { block-size: calc(clamp(40px, 3.7vw, 56px) * 1.5); }
+  .hero__lead { font-size: calc(clamp(1.125rem, 1.35vw, 1.375rem) + 2px); }
+  .hero__actions .ts-button { font-size: calc(1.0625rem + 2px); }
+  .hero__actions .text-link { font-size: calc(1.125rem + 2px); }
+  /* pricing.html: 10px larger than the lead and small print it had before. */
+  .hero--page .hero__lead { font-size: calc(clamp(1.0625rem, 1.15vw, 1.25rem) + 10px); }
+  .hero--page .hero__note { font-size: calc(.9375rem + 10px); }
 }

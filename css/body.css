@@ -19,7 +19,8 @@
 .work { margin-block-start: clamp(4rem, 8vw, 8rem); display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
 .work__head { display: grid; gap: clamp(1rem, 2vw, 1.75rem); }
 .work__head .section-lead { max-inline-size: 44ch; }
-.work__title { font-size: clamp(3.25rem, 8.4vw, 9rem); line-height: .9; }
+/* Half the size it launched at, from Rayhan's review (2026-12-25). */
+.work__title { font-size: clamp(1.625rem, 4.2vw, 4.5rem); line-height: .9; }
 .work__group { display: grid; gap: 1.25rem; }
 .work__label { font-size: 1.125rem; font-weight: 650; color: var(--cyan); }
 .work__grid { display: grid; gap: clamp(1.5rem, 2.4vw, 2.25rem) clamp(.9rem, 1.6vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
@@ -160,7 +161,8 @@
   border-radius: 24px;
 }
 .about__copy { display: grid; justify-items: start; gap: 1.1rem; max-inline-size: 58ch; }
-.about__title { margin-block-end: .5rem; font-size: clamp(2.75rem, 6.4vw, 6.75rem); line-height: .95; }
+/* 30% smaller than it launched at, from Rayhan's review (2026-12-25). */
+.about__title { margin-block-end: .5rem; font-size: clamp(1.925rem, 4.48vw, 4.725rem); line-height: .95; }
 .about__title > span { display: block; color: var(--cyan); }
 .about__copy p { font-size: 1.125rem; line-height: 1.65; color: var(--muted); }
 .about__copy .about__lead { font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.45; color: var(--white); }
@@ -218,7 +220,7 @@
   .grade .section-head { order: -1; }
   .brief { grid-template-areas: "title" "fields" "preview"; }
   .scope__lists { grid-template-columns: minmax(0, 1fr); }
-  .work__title { font-size: clamp(1.6rem, 15vw, 6rem); }
+  .work__title { font-size: clamp(1.6rem, 7.5vw, 3rem); }
   .work__grid--tall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work__grid--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .work-card--wide, .work-card--wide:nth-child(-n + 3) { grid-column: auto; }
@@ -226,7 +228,7 @@
   .player__drive { display: none; }
   .about { grid-template-columns: minmax(0, 1fr); }
   .about__portrait { inline-size: min(100%, 320px); }
-  .about__title { font-size: clamp(2.25rem, 12vw, 5rem); }
+  .about__title { font-size: clamp(1.575rem, 8.4vw, 3.5rem); }
   .contact__title { font-size: clamp(1.6rem, 11vw, 5rem); }
 }
 
@@ -299,4 +301,16 @@
   background-size: min(56%, 720px) auto;
   background-position: right 2rem top 2rem;
   opacity: .16;
+}
+
+/* Desktop sizes from Rayhan's review (2026-12-25). Phones keep the sizes above. */
+@media (min-width: 861px) {
+  .work__label { font-size: calc(1.125rem + 5px); }
+  .work-card__title { font-size: calc(1.0625rem + 5px); }
+  .about__copy p { font-size: calc(1.125rem + 3px); }
+  .about__copy .about__lead { font-size: calc(clamp(1.25rem, 1.8vw, 1.5rem) + 3px); }
+  .about__copy .ts-button { font-size: calc(clamp(1rem, .95rem + .27vw, 1.375rem) + 3px); }
+  .contact__wide { max-inline-size: 44rem; }
+  .contact__facts dt { font-size: calc(1rem + 10px); }
+  .contact__facts dd { font-size: calc(1.1875rem + 10px); }
 }
