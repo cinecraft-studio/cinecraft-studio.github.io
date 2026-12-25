@@ -449,10 +449,12 @@ figcaption { margin-block-start: .7rem; font-size: .9375rem; line-height: 1.35; 
   .panel { border-radius: 22px; }
 }
 
-/* Desktop sizes from Rayhan's review (2026-12-25). Phones keep the sizes above. */
+/* Desktop sizes from Raihan's review (2026-12-25). Phones keep the sizes above. */
 @media (min-width: 861px) {
   .section-lead { font-size: calc(clamp(1.0625rem, 1.15vw, 1.25rem) + 5px); }
   .list h3 { font-size: calc(1rem + 3px); }
   .list li { font-size: calc(1.1875rem + 3px); }
   .clip span { font-size: calc(1rem + 5px); }
+  /* Quote form labels, 5px larger (review round 2). */
+  .field label, .preview-label { font-size: calc(1rem + 5px); }
 }

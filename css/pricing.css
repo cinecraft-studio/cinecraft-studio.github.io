@@ -183,20 +183,20 @@
   .rates__name { font-size: 1rem; }
 }
 
-/* Desktop sizes from Rayhan's review (2026-12-25). Phones keep the sizes above. */
+/* Desktop sizes from Raihan's review (2026-12-25). Phones keep the sizes above. */
 @media (min-width: 861px) {
   /* Plan cards: 5px larger (home page and pricing.html share them). */
   .plan__name { font-size: calc(1.25rem + 5px); }
   .plan__flag { font-size: calc(.9375rem + 5px); }
   .plan__period, .plan__for { font-size: calc(1.0625rem + 5px); }
   .plan__list li { font-size: calc(1rem + 5px); }
-  /* Home page: the one-off section 10px larger, in two columns so the names fit. */
-  .oneoff .section-lead { font-size: calc(clamp(1.0625rem, 1.15vw, 1.25rem) + 10px); }
-  .rates--home { grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); }
-  .rates--home li { padding-block: 1rem; }
-  .rates--home .rates__name { font-size: calc(1.0625rem + 10px); }
-  .rates--home .rates__price { font-size: calc(1.125rem + 10px); }
-  .rates--home .rates__price small { font-size: calc(.875rem + 10px); }
+  /* Home page: the one-off section 5px larger (round 1 asked for 10px, round 2 for a little smaller), in two columns. */
+  .oneoff .section-lead { font-size: calc(clamp(1.0625rem, 1.15vw, 1.25rem) + 5px); }
+  .rates--home { grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); }
+  .rates--home li { padding-block: .9rem; }
+  .rates--home .rates__name { font-size: calc(1.0625rem + 5px); }
+  .rates--home .rates__price { font-size: calc(1.125rem + 5px); }
+  .rates--home .rates__price small { font-size: calc(.875rem + 5px); }
   /* Home page: "Explore all pricing" and the custom-project line, 10px larger. */
   .pricing__actions p { font-size: calc(1.125rem + 10px); }
   .pricing__actions .ts-button { font-size: calc(clamp(1rem, .95rem + .27vw, 1.375rem) + 10px); }
