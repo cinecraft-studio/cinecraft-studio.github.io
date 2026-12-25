@@ -19,21 +19,21 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/font.css?v=20261225">
-<link rel="stylesheet" href="assets/menu.css?v=20261225">
-<link rel="stylesheet" href="css/site.css?v=20261225">
-<link rel="stylesheet" href="css/opening.css?v=20261225">
-<link rel="stylesheet" href="css/button.css?v=20261225">
-<link rel="stylesheet" href="css/body.css?v=20261225">
-<link rel="stylesheet" href="css/pricing.css?v=20261225">
-<script src="assets/menu.js?v=20261225" defer></script>
-<script src="js/pricing-data.js?v=20261225" defer></script>
-<script src="js/pricing.js?v=20261225" defer></script>
+<link rel="stylesheet" href="assets/font.css?v=20261225b">
+<link rel="stylesheet" href="assets/menu.css?v=20261225b">
+<link rel="stylesheet" href="css/site.css?v=20261225b">
+<link rel="stylesheet" href="css/opening.css?v=20261225b">
+<link rel="stylesheet" href="css/button.css?v=20261225b">
+<link rel="stylesheet" href="css/body.css?v=20261225b">
+<link rel="stylesheet" href="css/pricing.css?v=20261225b">
+<script src="assets/menu.js?v=20261225b" defer></script>
+<script src="js/pricing-data.js?v=20261225b" defer></script>
+<script src="js/pricing.js?v=20261225b" defer></script>
 </head>
 <body>
 <a class="skip" href="#plans">Skip to the content</a>
 
-<header class="page-top" id="top">
+<header class="hero hero--page" id="top">
   <nav class="menu" data-ts-menu aria-label="Main">
     <a class="brand" href="index.html" rel="home"><img src="assets/brand/logo-lockup.png" width="482" height="148" alt="Cinecraft Studio, home page"></a>
     <a href="index.html#work">Work</a>
@@ -42,10 +42,22 @@
     <a href="pricing.html" aria-current="page">Pricing</a>
     <a class="menu-cta" href="index.html#brief" data-ts-keep>Get a quote</a>
   </nav>
-  <div class="page-hero">
-    <h1 class="display">Clear pricing. <span>Exceptional edits.</span></h1>
-    <p class="section-lead">From scroll-stopping short-form videos to polished brand films, choose the editing support that fits your content goals.</p>
-    <p class="note">Every amount on this page is a starting price in US dollars. Your final quote depends on footage length, editing complexity, deliverables and turnaround time.</p>
+  <div class="hero__copy">
+    <h1 class="display hero__title">Clear pricing. <span>Exceptional edits.</span></h1>
+    <p class="hero__lead">From scroll-stopping short-form videos to polished brand films, choose the editing support that fits your content goals.</p>
+    <p class="hero__note">Every amount on this page is a starting price in US dollars. Your final quote depends on footage length, editing complexity, deliverables and turnaround time.</p>
+  </div>
+
+  <!-- The same four reels as the home page opening. Hidden on phones, so the plans come sooner. -->
+  <div class="hero__reels" role="group" aria-label="Frames from four reels">
+    <div class="reel-col">
+      <figure class="reel-card" style="--played: 38%"><img src="images/hero/reel-1.webp" width="540" height="960" alt="Reel frame: a presenter in front of pinned photos of Miami, with the caption What if you could escape to Miami."></figure>
+      <figure class="reel-card" style="--played: 62%"><img src="images/hero/reel-3.webp" width="540" height="960" alt="Reel frame: a podcaster at a microphone behind a large 100 title and floating reel screens."></figure>
+    </div>
+    <div class="reel-col reel-col--offset">
+      <figure class="reel-card" style="--played: 52%"><img src="images/hero/reel-2.webp" width="540" height="960" alt="Reel frame: a creator in glasses under a row of before and after thumbnail designs."></figure>
+      <figure class="reel-card" style="--played: 28%"><img src="images/hero/reel-4.webp" width="540" height="960" alt="Reel frame: a man in a field circled by product photos and the words Design, Details, Lifestyle."></figure>
+    </div>
   </div>
 </header>
 
@@ -60,11 +72,11 @@
     <ul class="plan-notes" role="list" data-plan-notes></ul>
   </section>
 
-  <section class="section pricing-block" id="popular" aria-labelledby="popular-h">
-    <div class="section-head">
-      <h2 class="display section-title" id="popular-h">Need a single video? Start here.</h2>
+  <section class="section" id="popular" aria-labelledby="popular-h">
+    <div class="panel popular">
+      <h2 class="display section-title" id="popular-h">Need a single video? <span>Start here.</span></h2>
+      <ul class="rates rates--popular" role="list" data-popular="all"></ul>
     </div>
-    <ul class="rates" role="list" data-popular="all"></ul>
   </section>
 
   <section class="section pricing-block" id="rates" aria-labelledby="rates-h">
@@ -73,15 +85,6 @@
       <p class="section-lead">Pick a category to see its services.</p>
     </div>
     <div data-ratecard></div>
-  </section>
-
-  <section class="section pricing-block" id="addons" aria-labelledby="addons-h">
-    <div class="section-head">
-      <h2 class="display section-title" id="addons-h">Customize your project</h2>
-      <p class="section-lead">Optional extras for a single video or a plan.</p>
-    </div>
-    <ul class="rates" role="list" data-addons></ul>
-    <p class="addons-note" data-addons-note></p>
   </section>
 
   <section class="section pricing-block" id="faq" aria-labelledby="faq-h">

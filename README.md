@@ -52,14 +52,17 @@ Both live once in `index.html`: the Gmail link's `data-email` and the WhatsApp l
 ## Pricing
 
 - Every price lives in one file: `js/pricing-data.js` (US dollars, all starting prices). Change a number there and the home page and `pricing.html` both update. The "Popular services" lists look their prices up in the rate card, so each price is set once.
-- The home page shows the three monthly plans, six popular one-off services, an "Explore all pricing" button and a custom-quote link.
-- `pricing.html` has the plans, the 15 popular services, the full rate card (11 categories as tabs; each has its own address, for example `pricing.html#cat-youtube`), add-ons, a pricing FAQ and a final quote button.
+- The home page shows six popular one-off services in their own section ("Need a one-time edit?", `#pricing`, where the Pricing menu link goes), then the three monthly plans (`#plans`) with an "Explore all pricing" button and a custom-quote link.
+- `pricing.html` opens like the home page (the edit-suite photo and the four reels; the reels are hidden on phones). Then come the plans, the 15 popular services in a navy panel, the full rate card (11 categories as tabs; each has its own address, for example `pricing.html#cat-youtube`), a pricing FAQ and a final quote button.
+- The add-ons section was taken out on 2026-12-25. Its prices are still in `js/pricing-data.js`; to show them again, add `<ul class="rates" data-addons></ul>` to a page.
 - "Choose Starter / Growth / Professional" opens the quote form with that plan picked in the new "Monthly plan" field. There is no checkout or payment on the site.
+- The quote form also asks "What's your budget?"; the answer goes into the email and WhatsApp message as "Budget: ...".
+- Desktop text sizes from Rayhan's review (2026-12-25) sit in a block marked "Desktop sizes" at the end of `css/site.css`, `css/opening.css`, `css/body.css` and `css/pricing.css`. Phones keep the sizes above those blocks.
 - The prices came from `video_editing_agency_pricing_brief.md`. That brief says they are suggested rates: check them against your editing time and fees before going live.
 
 ## Updating the live site
 
-Stylesheet and script links end in `?v=20261225`. GitHub Pages lets browsers keep those files for 10 minutes, so after changing any CSS or JS file, change that number in `index.html`, `pricing.html` and `404.html` (for example to the day's date). Visitors then get the new files straight away instead of a mix of old and new.
+Stylesheet and script links end in `?v=20261225b`. GitHub Pages lets browsers keep those files for 10 minutes, so after changing any CSS or JS file, change that number in `index.html`, `pricing.html` and `404.html` (for example to the day's date). Visitors then get the new files straight away instead of a mix of old and new.
 
 ## Sharing and search
 
@@ -101,7 +104,7 @@ css/body.css           layout of the sections below it
 css/button.css         the blue button
 js/main.js             work player, quote form (with plan), timeline motion
 js/pricing-data.js     every price on the site
-js/pricing.js          builds the plan cards, price lists, rate card tabs and add-ons
+js/pricing.js          builds the plan cards, price lists and rate card tabs
 css/pricing.css        pricing styles
 pricing.html           the full pricing page
 assets/brand/          logo, app icon, favicon

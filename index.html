@@ -25,17 +25,17 @@
 </script>
 
 <!-- Fonts are embedded (Figtree and Anybody, SIL Open Font License). Keep OFL.txt next to font.css. -->
-<link rel="stylesheet" href="assets/font.css?v=20261225">
-<link rel="stylesheet" href="assets/menu.css?v=20261225">
-<link rel="stylesheet" href="css/site.css?v=20261225">
-<link rel="stylesheet" href="css/opening.css?v=20261225">
-<link rel="stylesheet" href="css/button.css?v=20261225">
-<link rel="stylesheet" href="css/body.css?v=20261225">
-<link rel="stylesheet" href="css/pricing.css?v=20261225">
-<script src="assets/menu.js?v=20261225" defer></script>
-<script src="js/pricing-data.js?v=20261225" defer></script>
-<script src="js/pricing.js?v=20261225" defer></script>
-<script src="js/main.js?v=20261225" defer></script>
+<link rel="stylesheet" href="assets/font.css?v=20261225b">
+<link rel="stylesheet" href="assets/menu.css?v=20261225b">
+<link rel="stylesheet" href="css/site.css?v=20261225b">
+<link rel="stylesheet" href="css/opening.css?v=20261225b">
+<link rel="stylesheet" href="css/button.css?v=20261225b">
+<link rel="stylesheet" href="css/body.css?v=20261225b">
+<link rel="stylesheet" href="css/pricing.css?v=20261225b">
+<script src="assets/menu.js?v=20261225b" defer></script>
+<script src="js/pricing-data.js?v=20261225b" defer></script>
+<script src="js/pricing.js?v=20261225b" defer></script>
+<script src="js/main.js?v=20261225b" defer></script>
 </head>
 <body>
 
@@ -330,20 +330,21 @@
     <p class="section-lead">You approve the rough cut before any polish. The story is your decision. The finishing is mine.</p>
   </section>
 
-  <!-- 8. Pricing: three monthly plans and a few one-off rates. Every price comes from js/pricing-data.js. -->
-  <section class="section pricing" id="pricing" aria-labelledby="pricing-h">
+  <!-- 8. Pricing: a few one-off rates, then the three monthly plans. Every price comes from js/pricing-data.js. -->
+  <section class="section pricing oneoff" id="pricing" aria-labelledby="pricing-h">
     <div class="pricing__head">
-      <h2 class="display section-title" id="pricing-h">The right edit. The right plan.</h2>
+      <h2 class="display section-title" id="pricing-h">Need a <span class="nobr">one-time</span> edit?</h2>
+      <p class="section-lead">Explore my services and starting rates.</p>
+    </div>
+    <ul class="rates rates--home" role="list" data-popular="home"></ul>
+  </section>
+
+  <section class="section pricing" id="plans" aria-labelledby="plans-h">
+    <div class="pricing__head">
+      <h2 class="display section-title" id="plans-h">Posting often? Pick a plan.</h2>
       <p class="section-lead">Flexible editing plans for creators, brands, and businesses. Every amount is a starting price in US dollars. The final quote depends on footage length, complexity, deliverables and turnaround time.</p>
     </div>
     <ul class="plans" role="list" data-plans></ul>
-    <div class="pricing__oneoff">
-      <div class="pricing__oneoff-head">
-        <h3 class="pricing__label">Need a one-time edit?</h3>
-        <p>Explore my services and starting rates.</p>
-      </div>
-      <ul class="rates rates--home" role="list" data-popular="home"></ul>
-    </div>
     <div class="pricing__actions">
       <a class="ts-button" href="pricing.html">Explore all pricing</a>
       <p>Have a custom project? <a class="text-link" href="#brief">Get a quote</a></p>
@@ -385,8 +386,8 @@
           <input id="f-date" name="date" type="date">
         </div>
         <div class="field">
-          <label for="f-where">Where will it be published?</label>
-          <input id="f-where" name="where" type="text" placeholder="For example, YouTube and Instagram">
+          <label for="f-budget">What's your budget?</label>
+          <input id="f-budget" name="budget" type="text" placeholder="Your budget in US dollars">
         </div>
         <div class="field field--wide">
           <label for="f-link">Link to the footage</label>
@@ -405,7 +406,6 @@
             <a class="ts-button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mohammad.whop@gmail.com&amp;su=Quote%20request" target="_blank" rel="noopener" data-send>Email this brief</a>
             <a class="wa-button" href="https://wa.me/8801683805398" target="_blank" rel="noopener" data-send-wa><img src="assets/icons/whatsapp.svg" width="20" height="20" alt="">Send on WhatsApp</a>
           </div>
-          <p class="note">Email opens Gmail and WhatsApp opens a chat with me, both with this message filled in. Nothing is sent until you press send there.</p>
         </div>
       </div>
     </div>
@@ -430,7 +430,7 @@
 
 <footer class="site-footer">
   <a class="site-footer__brand" href="#top"><img src="assets/brand/icon.png" width="218" height="218" alt=""><span>Cinecraft Studio</span></a>
-  <p>&copy; 2026 Cinecraft Studio. YouTube, Instagram, Facebook, TikTok, WhatsApp and Gmail names and logos are trademarks of their owners. Videos play from Google Drive.</p>
+  <p>&copy; 2026 Cinecraft Studio. YouTube, Instagram, Facebook, TikTok, WhatsApp and Gmail names and logos are trademarks of their owners.</p>
   <a href="#top">Back to top</a>
 </footer>
 
