@@ -89,35 +89,18 @@
 .rates__price { flex: none; font-weight: 650; color: var(--white); font-variant-numeric: tabular-nums; }
 .rates__price small { margin-inline-end: .25em; font-size: .875rem; font-weight: 500; color: var(--muted); }
 
-/* Home page: the one-off rates sit on a full-width blue band, so they stand out between the dark sections.
+/* Home page: the one-off rates sit on the same navy panel as the quote form (.panel in site.css).
    Words and buttons on the left, one tile per service on the right. A tile opens the quote form with that
    kind of video picked (main.js). */
 .oneoff {
-  position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr);
   gap: clamp(2rem, 4vw, 5rem);
   align-items: center;
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
 }
 .oneoff > * { min-inline-size: 0; }
-.oneoff::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset-block: 0;
-  inset-inline: calc(50% - 50vw);
-  border-block: 1px solid #1d4fb8;
-  background:
-    radial-gradient(60% 90% at 10% 0%, rgba(0, 102, 255, .5) 0%, rgba(0, 102, 255, 0) 70%),
-    radial-gradient(45% 70% at 95% 100%, rgba(0, 210, 255, .16) 0%, rgba(0, 210, 255, 0) 70%),
-    linear-gradient(180deg, #0a2150 0%, #08183a 100%);
-  pointer-events: none;
-}
 .oneoff__head { display: grid; justify-items: start; gap: 1.25rem; }
 .oneoff__hl { color: var(--cyan); }
-.oneoff .section-lead { color: #c3d0ea; }
 .oneoff__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-block-start: .75rem; }
 
 .offers {
@@ -135,9 +118,9 @@
   grid-template-areas: "frame go" "name name" "price price";
   gap: .9rem 1rem;
   padding: clamp(1.1rem, 1.8vw, 1.6rem);
-  border: 1px solid rgba(125, 167, 255, .28);
-  border-radius: 20px;
-  background: rgba(5, 14, 36, .55);
+  border: 1px solid #23396c;
+  border-radius: 18px;
+  background: var(--field);
   color: inherit;
   text-decoration: none;
 }
@@ -161,7 +144,7 @@
   grid-area: go;
   inline-size: 40px;
   block-size: 40px;
-  border: 1px solid rgba(125, 167, 255, .35);
+  border: 1px solid #33508f;
   border-radius: 50%;
   background: center / 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
@@ -182,7 +165,7 @@
 }
 .offer__price small { font-family: var(--body); font-size: .875rem; font-weight: 500; font-stretch: 100%; color: #9fb3dc; }
 @media (hover: hover) {
-  .offer:hover { border-color: var(--cyan); background-color: rgba(7, 22, 56, .85); }
+  .offer:hover { border-color: var(--cyan); background-color: #0f1a34; }
   .offer:hover .offer__go { border-color: var(--cyan); background-color: rgba(0, 210, 255, .18); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
