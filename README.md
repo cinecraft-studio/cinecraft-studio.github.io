@@ -52,7 +52,7 @@ Both live once in `index.html`: the Gmail link's `data-email` and the WhatsApp l
 ## Pricing
 
 - Every price lives in one file: `js/pricing-data.js` (US dollars, all starting prices). Change a number there and the home page and `pricing.html` both update. The "Popular services" lists look their prices up in the rate card, so each price is set once.
-- The home page shows six popular one-off services in their own section ("Need a one-time edit?", `#pricing`, where the Pricing menu link goes) on a full-width blue band. Each service is a tile with its video shape (tall, wide or portrait) and its starting price; clicking a tile goes to the quote form with that kind of video picked. The six come from `homePopular` in `js/pricing-data.js`, where each one's `frame` (shape) and `type` (the form option it picks, word for word) are set. Then come the three monthly plans (`#plans`) with an "Explore all pricing" button and a custom-quote link.
+- The home page shows six popular one-off services in their own section ("Need a one-time edit?", `#pricing`, where the Pricing menu link goes) on a navy panel like the quote form's. Each service is a tile with its video shape (tall, wide or portrait) and its starting price; clicking a tile goes to the quote form with that kind of video picked. The six come from `homePopular` in `js/pricing-data.js`, where each one's `frame` (shape) and `type` (the form option it picks, word for word) are set. Then come the three monthly plans (`#plans`) with an "Explore all pricing" button and a custom-quote link.
 - `pricing.html` opens like the home page (the edit-suite photo and the four reels; the reels are hidden on phones). Then come the plans, the 15 popular services in a navy panel, the full rate card (11 categories as tabs; each has its own address, for example `pricing.html#cat-youtube`), a pricing FAQ and a final quote button.
 - The add-ons section was taken out on 2026-12-25. Its prices are still in `js/pricing-data.js`; to show them again, add `<ul class="rates" data-addons></ul>` to a page.
 - "Choose Starter / Growth / Professional" opens the quote form with that plan picked in the new "Monthly plan" field. There is no checkout or payment on the site.
@@ -62,7 +62,7 @@ Both live once in `index.html`: the Gmail link's `data-email` and the WhatsApp l
 
 ## Updating the live site
 
-Stylesheet and script links end in `?v=20261227`. GitHub Pages lets browsers keep those files for 10 minutes, so after changing any CSS or JS file, change that number in `index.html`, `pricing.html` and `404.html` (for example to the day's date). Visitors then get the new files straight away instead of a mix of old and new.
+Stylesheet and script links end in `?v=20261227b`. GitHub Pages lets browsers keep those files for 10 minutes, so after changing any CSS or JS file, change that number in `index.html`, `pricing.html` and `404.html` (for example to the day's date). Visitors then get the new files straight away instead of a mix of old and new.
 
 ## Sharing and search
 
