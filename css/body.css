@@ -232,7 +232,7 @@
   .contact__title { font-size: clamp(1.6rem, 11vw, 5rem); }
 }
 
-/* Testimonials: six cards, each with the stars, the client's words and their initials. */
+/* Testimonial cards (stars, the client's own words, initials). Not on the page since 2026-12-27; kept for real testimonials later. */
 .reviews { display: grid; gap: clamp(1.75rem, 3.5vw, 3rem); }
 .reviews__grid {
   display: grid;

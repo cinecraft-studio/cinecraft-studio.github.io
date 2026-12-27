@@ -89,8 +89,107 @@
 .rates__price { flex: none; font-weight: 650; color: var(--white); font-variant-numeric: tabular-nums; }
 .rates__price small { margin-inline-end: .25em; font-size: .875rem; font-weight: 500; color: var(--muted); }
 
-/* Home page: the one-off rates have their own section, above the plans. */
-.rates--home { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+/* Home page: the one-off rates sit on a full-width blue band, so they stand out between the dark sections.
+   Words and buttons on the left, one tile per service on the right. A tile opens the quote form with that
+   kind of video picked (main.js). */
+.oneoff {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr);
+  gap: clamp(2rem, 4vw, 5rem);
+  align-items: center;
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+.oneoff > * { min-inline-size: 0; }
+.oneoff::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline: calc(50% - 50vw);
+  border-block: 1px solid #1d4fb8;
+  background:
+    radial-gradient(60% 90% at 10% 0%, rgba(0, 102, 255, .5) 0%, rgba(0, 102, 255, 0) 70%),
+    radial-gradient(45% 70% at 95% 100%, rgba(0, 210, 255, .16) 0%, rgba(0, 210, 255, 0) 70%),
+    linear-gradient(180deg, #0a2150 0%, #08183a 100%);
+  pointer-events: none;
+}
+.oneoff__head { display: grid; justify-items: start; gap: 1.25rem; }
+.oneoff__hl { color: var(--cyan); }
+.oneoff .section-lead { color: #c3d0ea; }
+.oneoff__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-block-start: .75rem; }
+
+.offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 1.4vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+}
+.offers > li { display: grid; min-inline-size: 0; }
+.offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "frame go" "name name" "price price";
+  gap: .9rem 1rem;
+  padding: clamp(1.1rem, 1.8vw, 1.6rem);
+  border: 1px solid rgba(125, 167, 255, .28);
+  border-radius: 20px;
+  background: rgba(5, 14, 36, .55);
+  color: inherit;
+  text-decoration: none;
+}
+.offer:focus-visible { outline-offset: 4px; }
+/* The video's shape: a small frame with a play mark, tall (Reels, Shorts), wide (YouTube, podcast) or portrait (ads). */
+.offer__frame {
+  grid-area: frame;
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 13px;
+  background: rgba(0, 102, 255, .24);
+}
+.offer__frame::before, .offer__frame::after { content: ""; grid-area: 1 / 1; }
+.offer__frame::before { inline-size: 17px; block-size: 28px; border: 2px solid var(--cyan); border-radius: 4px; }
+.offer__frame--wide::before { inline-size: 30px; block-size: 18px; }
+.offer__frame--portrait::before { inline-size: 21px; block-size: 26px; }
+.offer__frame::after { inline-size: 7px; block-size: 9px; margin-inline-start: 2px; background: var(--cyan); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.offer__go {
+  grid-area: go;
+  inline-size: 40px;
+  block-size: 40px;
+  border: 1px solid rgba(125, 167, 255, .35);
+  border-radius: 50%;
+  background: center / 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.offer__name { grid-area: name; align-self: end; font-size: 1.0625rem; font-weight: 600; line-height: 1.35; color: var(--white); }
+.offer__price {
+  grid-area: price;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .45rem;
+  font-family: var(--display);
+  font-weight: 760;
+  font-stretch: 108%;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1;
+  color: var(--cyan);
+  font-variant-numeric: tabular-nums;
+}
+.offer__price small { font-family: var(--body); font-size: .875rem; font-weight: 500; font-stretch: 100%; color: #9fb3dc; }
+@media (hover: hover) {
+  .offer:hover { border-color: var(--cyan); background-color: rgba(7, 22, 56, .85); }
+  .offer:hover .offer__go { border-color: var(--cyan); background-color: rgba(0, 210, 255, .18); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .offer { transition: border-color 200ms ease, background-color 200ms ease, translate 200ms ease-out; }
+  .offer__go { transition: border-color 200ms ease, background-color 200ms ease; }
+  .offer:hover { translate: 0 -3px; }
+}
 .pricing__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
 .pricing__actions p { color: var(--muted); }
 
@@ -171,6 +270,7 @@
 
 @media (max-width: 860px) {
   .pricing__head { grid-template-columns: minmax(0, 1fr); }
+  .oneoff { grid-template-columns: minmax(0, 1fr); }
   .tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -182,6 +282,21 @@
   .tabs::-webkit-scrollbar { display: none; }
   .rates__name { font-size: 1rem; }
 }
+/* Phones: each tile becomes one row, shape on the left and price on the right. */
+@media (max-width: 560px) {
+  .offers { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .offer {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    grid-template-areas: "frame name price";
+    align-items: center;
+    gap: .9rem;
+    padding: .85rem 1rem;
+  }
+  .offer__go { display: none; }
+  .offer__name { align-self: center; font-size: 1rem; }
+  .offer__price { flex-direction: column; align-items: flex-end; gap: .2rem; font-size: 1.5rem; }
+}
 
 /* Desktop sizes from Raihan's review (2026-12-25). Phones keep the sizes above. */
 @media (min-width: 861px) {
@@ -190,13 +305,12 @@
   .plan__flag { font-size: calc(.9375rem + 5px); }
   .plan__period, .plan__for { font-size: calc(1.0625rem + 5px); }
   .plan__list li { font-size: calc(1rem + 5px); }
-  /* Home page: the one-off section 5px larger (round 1 asked for 10px, round 2 for a little smaller), in two columns. */
+  /* Home page: the one-off section 5px larger (round 1 asked for 10px, round 2 for a little smaller). */
   .oneoff .section-lead { font-size: calc(clamp(1.0625rem, 1.15vw, 1.25rem) + 5px); }
-  .rates--home { grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); }
-  .rates--home li { padding-block: .9rem; }
-  .rates--home .rates__name { font-size: calc(1.0625rem + 5px); }
-  .rates--home .rates__price { font-size: calc(1.125rem + 5px); }
-  .rates--home .rates__price small { font-size: calc(.875rem + 5px); }
+  .offer__name { font-size: calc(1.0625rem + 5px); }
+  .offer__price small { font-size: calc(.875rem + 5px); }
+  .oneoff__actions .ts-button { font-size: calc(clamp(1rem, .95rem + .27vw, 1.375rem) + 5px); }
+  .oneoff__actions .text-link { font-size: calc(1.125rem + 5px); }
   /* Home page: "Explore all pricing" and the custom-project line, 10px larger. */
   .pricing__actions p { font-size: calc(1.125rem + 10px); }
   .pricing__actions .ts-button { font-size: calc(clamp(1rem, .95rem + .27vw, 1.375rem) + 10px); }
