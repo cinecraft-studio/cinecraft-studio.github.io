@@ -13,8 +13,9 @@
   const planHref = (id) => `${formHere ? "" : "index.html"}?plan=${id}#brief`;
 
   // A part in brackets, like (5–10 min), stays on one line.
+  const nameHtml = (name) => esc(name).replace(/\([^)]*\)/g, (m) => `<span class="nobr">${m}</span>`);
   const rate = (name, priceHtml) =>
-    `<li><span class="rates__name">${esc(name).replace(/\([^)]*\)/g, (m) => `<span class="nobr">${m}</span>`)}</span><span class="rates__price">${priceHtml}</span></li>`;
+    `<li><span class="rates__name">${nameHtml(name)}</span><span class="rates__price">${priceHtml}</span></li>`;
   const from = (n) => `<small>From</small> $${n}`;
 
   for (const box of document.querySelectorAll("[data-plans]")) {
@@ -36,8 +37,18 @@
   }
 
   for (const box of document.querySelectorAll("[data-popular]")) {
-    const list = box.dataset.popular === "home" ? data.homePopular : data.popular;
-    box.innerHTML = list.map((x) => rate(x.label || x.item, from(prices.get(x.item)))).join("");
+    box.innerHTML = data.popular.map((x) => rate(x.label || x.item, from(prices.get(x.item)))).join("");
+  }
+
+  // Home page: one tile per one-off service. A tile goes to the quote form with that kind of video picked (main.js).
+  for (const box of document.querySelectorAll("[data-offers]")) {
+    box.innerHTML = data.homePopular.map((x) => `
+      <li><a class="offer" href="#brief" data-type="${esc(x.type)}">
+        <span class="offer__frame offer__frame--${x.frame}" aria-hidden="true"></span>
+        <span class="offer__go" aria-hidden="true"></span>
+        <span class="offer__name">${nameHtml(x.label || x.item)}</span>
+        <span class="offer__price"><small>From</small> $${prices.get(x.item)}<span class="visually-hidden">, get a quote</span></span>
+      </a></li>`).join("");
   }
 
   for (const box of document.querySelectorAll("[data-addons]")) {

@@ -79,14 +79,16 @@ window.CINECRAFT_PRICING = {
     { item: "Property Tour Video" },
     { item: "Online Course Video" },
   ],
-  // The short selection on the home page.
+  // The short selection on the home page, shown as tiles. "frame" draws the video's shape on the tile
+  // (tall, wide or portrait). "type" is the kind of video the tile picks in the quote form: it must match
+  // one of the form's options in index.html word for word.
   homePopular: [
-    { item: "Instagram Reels" },
-    { item: "YouTube Shorts" },
-    { item: "UGC Video Editing" },
-    { item: "Basic YouTube Video (5–10 min)" },
-    { item: "Facebook / Instagram Ads", label: "Facebook / Instagram Ad" },
-    { item: "Video Podcast (30 min)" },
+    { item: "Instagram Reels", frame: "tall", type: "Short clips for Reels, Shorts or TikTok" },
+    { item: "YouTube Shorts", frame: "tall", type: "Short clips for Reels, Shorts or TikTok" },
+    { item: "UGC Video Editing", frame: "tall", type: "Brand or ad video" },
+    { item: "Basic YouTube Video (5–10 min)", frame: "wide", type: "YouTube video" },
+    { item: "Facebook / Instagram Ads", label: "Facebook / Instagram Ad", frame: "portrait", type: "Brand or ad video" },
+    { item: "Video Podcast (30 min)", frame: "wide", type: "Podcast or interview" },
   ],
 
   categories: [

@@ -128,17 +128,32 @@
     if (sendWa && waNumber) sendWa.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(`${subject}\n\n${body}`)}`;
   }
 
-  // "Choose" buttons on the plan cards: on this page they pick the plan in the form instead of reloading.
-  document.addEventListener("click", (e) => {
-    const link = e.target.closest("a[data-plan]");
-    if (!link || !planSelect || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-    e.preventDefault();
-    planSelect.value = link.dataset.plan;
+  function goToForm() {
     update();
     history.replaceState(null, "", "#brief");
     // Focus first: moving focus after the scroll starts would cancel a smooth scroll.
     form.elements.name.focus({ preventScroll: true });
     document.getElementById("brief").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+  }
+  const plainClick = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0);
+
+  // "Choose" buttons on the plan cards: on this page they pick the plan in the form instead of reloading.
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[data-plan]");
+    if (!link || !planSelect || !plainClick(e)) return;
+    e.preventDefault();
+    planSelect.value = link.dataset.plan;
+    goToForm();
+  });
+  // One-time edit tiles: they pick that kind of video in the form and clear any plan.
+  const typeSelect = form.elements.type;
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[data-type]");
+    if (!link || !typeSelect || !plainClick(e)) return;
+    e.preventDefault();
+    if ([...typeSelect.options].some((o) => o.value === link.dataset.type)) typeSelect.value = link.dataset.type;
+    if (planSelect) planSelect.value = "";
+    goToForm();
   });
   // Arriving from pricing.html (index.html?plan=growth#brief).
   const planFromUrl = new URLSearchParams(location.search).get("plan");
